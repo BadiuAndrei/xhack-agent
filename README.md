@@ -1,4 +1,4 @@
-# xhack-agent — kit agent de securitate ofensivă (adaptat după XHack AI 4.0.1)
+# sawxhack-agent — kit agent de securitate ofensivă (adaptat după XHack AI 4.0.1)
 
 Kit propriu pentru un agent de testare de securitate, recuperat **exclusiv prin analiză statică** din arhiva oficială XHack AI 4.0.1 și din pachetul `sdada`, plus un toolkit local stdlib-only și definiții de agent OpenCode.
 Scop: testare de securitate **doar pe sisteme proprii sau pentru care ai autorizare scrisă** (pentest, bug bounty în scope, CTF/lab).
