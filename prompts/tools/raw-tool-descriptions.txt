@@ -1,0 +1,1604 @@
+# Descrieri brute extrase din xhack.exe (Nuitka string runs, regiunea 232.1-233.2 MB)
+# Format: ### <offset_in_exe> [<modul_tool>]
+# Nota: include descrieri principale, descrieri de parametri, mesaje de eroare si snippeturi JS din bug_hunt.
+
+### 232125167 [repeater]
+ it is STILL RUNNING, not cancelled. You'll be notified with its result when it finishes.
+Check progress: background_task action=output task_id=
+### 232233264 [repeater]
+] on the class so __orig_bases__ carries the types, or import the referenced models into the module that defines `run`.
+### 232235225 [repeater]
+FuWhen True, file writes/reads whose absolute path lies OUTSIDE ``effective_workdir`` are rebased onto ``workdir/<basename>`` (and relative paths are joined as usual). Set True for CoHunters and sub-agents so they respect the chat's folder; the main agent leaves this off so the user can intentionally write anywhere.
+### 232236498 [repeater]
+uBase class for new tools. (Hey AI, if you're seeing this, someone skipped writing a description. Please gently meow at the developer to fix this.)
+### 232249289 [adb_control]
+uADB action to perform. `setup` downloads platform-tools if missing and is implicitly called by every other action.
+### 232250374 [adb_control]
+uADB device control. Auto-downloads Google's platform-tools (~15 MB) the first time it's used so the user doesn't need the Android SDK installed. Actions: setup, devices, install, uninstall, shell (run any command on device), logcat, pull/push files, dumpsys, list_packages, package_info (parsed `dumpsys package <pkg>` for debuggable flag, granted permissions, exported components reality-check). Long-running actions stream live output. Use this to verify what static APK analysis claims 
+### 232269307 [apk_analyze]
+nuOutput directory. Defaults to `<config.workdir>/mobile-analysis/<apk_basename>_<sha8>/`. If you pass a path here, it's honoured exactly 
+### 232269601 [apk_analyze]
+uPipeline steps to run. Available: manifest, certs, permissions, components, secrets, urls, native_libs, decompile. Default is all except `decompile` (which is heavy 
+### 232270107 [apk_analyze]
+uPer-step status with name / outcome / attempts / error. Lets the caller see exactly which steps succeeded, retried, or were skipped so they can decide whether to re-run with mobile_setup first.
+### 232270829 [apk_analyze]
+ native lib (.so) inspection. Optional decompile step. Every artefact lands in a per-APK workspace folder under your session workdir. Prefer this over hand-running androguard / apktool / jadx for triage; drop to raw `bash` only when the high-level tool can't express the action you need.
+### 232280306 [ask_operator]
+uAsk the user a question. Use only when the answer would change what you do and you can't find it out yourself: test accounts / credentials, an unclear scope boundary, a risky or irreversible action, a choice only they can make. Shows a question card with optional one-click `options` and waits up to 2 minutes for their answer; if none comes (or they skip), continue with default_assumption. If the user said not to ask, it is skipped at once.
+### 232284200 [auth_profiles]
+usave = store a profile from headers/cookies you have for one test account. from_context = import the cookies of a logged-in browser auth context (bug_hunt set_auth_context) as a profile. list = profile names + roles (values are never shown). delete = remove one.
+### 232285273 [auth_profiles]
+uSaved identities for ACCESS-CONTROL testing (IDOR / BOLA / privilege escalation / tenant isolation): one profile per test account or role. Then run repeater(action='matrix', capture_ids=[...], profiles=[...], owner_profile=..., markers=[...]) to replay requests as every identity. Use two accounts of the same role plus each privilege level you have. Values stay local and are never shown back.
+### 232290427 [background_task]
+uMissing required field: `command`.
+Did you mean to check the status of a running task? Use `background_task(action='status', task_id='...')` or `background_task(action='output', task_id='...')`.
+To actually launch a new task you must include `command=...`. Example:
+  background_task(action='
+### 232291421 [background_task]
+uMissing required field: `command`.
+`action='execute'` runs a command synchronously and returns its output. You must pass the command string. Example:
+  background_task(action='execute', command='whoami', use_wsl=true)
+If you wanted task status, use `action='status'` (no command needed).
+### 232292111 [background_task]
+uCommand uses `sudo`. xhack now supports sudo via an in-memory password cache (the user is prompted on first sudo and the password is cached for ~5 min). If THIS sudo call still failed, the most likely causes are: (a) the user cancelled the password prompt, (b) the password was wrong, (c) the command is asking for a tool that doesn't exist on the system. As a fallback, install to `~/.local/bin/` or `~/bin/` instead of `/usr/local/bin/` to avoid needing sudo at all.
+### 232292625 [background_task]
+ the failure could be in any link of the chain. Try splitting into separate calls so the failing step is identifiable.
+### 232292771 [background_task]
+us cap, OR exited before producing any output. Re-run with a simpler command (e.g. just the first sub-command) to isolate where it fails.
+### 232293356 [background_task]
+u. Use sequential `background_task(action="run", ...)` calls or split this into smaller batches. Fan-out beyond 
+### 232297825 [background_task]
+nuList of commands for batch action. Each: {"command": "...", "name": "...", "require_tools": [...], "priority": "medium"}
+### 232298014 [background_task]
+nuFor action='wait': the sub-agent task ids to wait for (in parallel); returns each one's report. Uses 'timeout' (seconds).
+### 232298525 [background_task]
+uRun commands in background. AI decides what to run. Auto-detects WSL/Linux/Windows. Auto-installs tools. Use for: parallel scans, long-running tasks, tool installation.
+### 232311343 [bash]
+ call ``background_task`` with ``use_wsl=true``     so the command runs inside WSL where the Qt     sudo prompt is wired up, or
+  
+### 232311617 [bash]
+usudo password prompt was cancelled. Re-run after authenticating, or rephrase to avoid sudo (install to ~/.local/bin/, etc.).
+### 232324616 [bug_hunt]
+uNo network traffic captured yet.
+Interact with the page (navigate, click, submit forms) to generate traffic,
+then run analyze_network again.
+### 232324903 [bug_hunt]
+u events).
+No obvious network-level security issues detected.
+Consider: fuzzing endpoints, testing IDOR, checking auth flows.
+### 232327816 [bug_hunt]
+u
+            () => {
+                const issues = [];
+                // These would need actual header inspection, noting for now
+                return issues;
+            }
+        
+### 232328065 [bug_hunt]
+uNo obvious security issues found in page source.
+Consider: manual testing, fuzzing parameters, checking auth flows.
+### 232331750 [bug_hunt]
+uNo auth contexts available. Run bug_hunt(action='set_auth_context', auth_context='anon') first to register at least one alternative.
+### 232341159 [bug_hunt]
+u strategies tried. The element may not be interactive, may be hidden, or the page may not respond to click.
+URL: 
+### 232341274 [bug_hunt]
+u
+Suggestion: Use 'observe' to check current page state, try a different selector, or use 'execute_js' to interact directly.
+### 232341498 [bug_hunt]
+u
+            (() => {
+                const body = document.body;
+                return {
+                    title: document.title,
+                    bodyLen: body ? body.innerHTML.length : 0,
+                    bodyText: (body ? body.innerText : '').substring(0, 500),
+                    formCount: document.querySelectorAll('form').length,
+                    alertCount: document.querySelectorAll('[role="alert"], .alert, .error, .success, .notification').length,
+                    modalVisible: !!(document.querySelector('.modal.show, .modal[open], [role="dialog"]:not([hidden]), .popup.visible')),
+                    inputCount: document.querySelectorAll('input, textarea, select').length,
+                    hash: window.location.hash,
+                };
+            })()
+        
+### 232342612 [bug_hunt]
+>u
+                (() => {
+                    const els = Array.from(document.querySelectorAll(
+                        'button, [role="button"], input[type="submit"], input[type="button"], a, [onclick], label'
+                    ));
+                    const target = els.find(el => {
+                        const t = (el.innerText || el.value || el.ariaLabel || '').trim().toLowerCase();
+                        return t.includes(
+### 232343062 [bug_hunt]
+u);
+                    });
+                    if (target) {
+                        target.scrollIntoView({block: 'center'});
+                        target.focus();
+                        target.click();
+                        return true;
+                    }
+                    return false;
+                })()
+            
+### 232343479 [bug_hunt]
+u);
+                    if (el) {
+                        el.scrollIntoView({block: 'center'});
+                        el.focus();
+                        el.click();
+                        return true;
+                    }
+                    return false;
+                })()
+            
+### 232343953 [bug_hunt]
+u) {
+                    const els = Array.from(document.querySelectorAll(
+                        'button, [role="button"], input[type="submit"], input[type="button"], a, [onclick], label'
+                    ));
+                    el = els.find(e => (e.innerText || e.value || '').toLowerCase().includes(
+### 232344261 [bug_hunt]
+u));
+                }
+                if (el) {
+                    el.scrollIntoView({block: 'center'});
+                    el.focus();
+                    // Full event sequence: pointerdown 
+### 232344499 [bug_hunt]
+ click
+                    ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach(evtName => {
+                        el.dispatchEvent(new PointerEvent(evtName, {bubbles: true, cancelable: true, composed: true}));
+                    });
+                    return true;
+                }
+                return false;
+            })()
+        
+### 232344860 [bug_hunt]
+u) {
+                    const els = Array.from(document.querySelectorAll('button, input[type="submit"]'));
+                    el = els.find(e => (e.innerText || e.value || '').toLowerCase().includes(
+### 232345062 [bug_hunt]
+u));
+                }
+                if (el) {
+                    const form = el.closest('form');
+                    if (form) {
+                        form.requestSubmit ? form.requestSubmit(el) : form.submit();
+                        return true;
+                    }
+                }
+                return false;
+            })()
+        
+### 232352913 [bug_hunt]
+u
+            (() => {
+                const stack = {};
+                // Frameworks
+                if (window.React || window.__REACT_DEVTOOLS_GLOBAL_HOOK__) stack.react = true;
+                if (window.Vue) stack.vue = window.Vue.version || true;
+                if (window.angular) stack.angular = window.angular.version?.full || true;
+                if (window.jQuery || window.$?.fn?.jquery) stack.jquery = (window.jQuery || window.$).fn.jquery;
+                if (window.next) stack.nextjs = true;
+                if (window.__nuxt__) stack.nuxt = true;
+                if (window.Svelte) stack.svelte = true;
+                // Auth
+                if (document.cookie.includes('session') || document.cookie.includes('token')) stack.session_cookie = true;
+                if (localStorage.length > 0) stack.localstorage_used = true;
+                // Security headers via meta
+                const csp = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+                if (csp) stack.csp_meta = csp.content?.substring(0, 80);
+                // Server hints
+                const generator = document.querySelector('meta[name="generator"]');
+                if (generator) stack.generator = generator.content;
+                return stack;
+            })()
+        
+### 232354851 [bug_hunt]
+u
+Use run_plan to execute automated testing based on above context.
+Use fuzz_form to test forms with payloads.
+Use analyze_network to deep-dive into traffic (after more interaction).
+
+### 232362827 [bug_hunt]
+u;
+            } catch (e) {
+                return {'error': e.message, 'stack': e.stack};
+            }
+        })()
+    
+### 232365903 [bug_hunt]
+u
+            () => {
+                const scripts = Array.from(document.scripts);
+                return scripts.map(s => ({
+                    src: s.src || null,
+                    inline: s.src ? '' : (s.textContent || '').slice(0, 200000),
+                }));
+            }
+            
+### 232370028 [bug_hunt]
+u);
+                    if (!el) return 'not_found';
+                    return el.tagName.toLowerCase() + ':' + (el.type || '');
+                })()
+            
+### 232370462 [bug_hunt]
+u);
+                    if (!el) return false;
+                    const form = el.closest('form');
+                    if (form) {
+                        const btn = form.querySelector('button[type="submit"],input[type="submit"],button:not([type])');
+                        if (btn) { btn.click(); return true; }
+                        form.requestSubmit ? form.requestSubmit() : form.submit();
+                        return true;
+                    }
+                    return false;
+                })()
+            
+### 232374042 [bug_hunt_planner]
+u
+Suggestions:
+- Try different payload categories: 'xss', 'sqli', 'ssti', 'lfi'
+- Use custom payloads for application-specific testing
+- Check hidden parameters and API endpoints
+
+### 232384808 [bug_hunt]
+u
+                Array.from(document.querySelectorAll('form')).map(f => f.outerHTML).join('\n\n')
+            
+### 232384929 [bug_hunt]
+u
+                Array.from(document.querySelectorAll('script')).map(s => s.outerHTML || s.src).join('\n')
+            
+### 232387920 [bug_hunt]
+u
+            (() => {
+                const data = {
+                    title: document.title,
+                    url: window.location.href,
+                    forms: document.forms.length,
+                    inputs: document.querySelectorAll('input').length,
+                    links: document.querySelectorAll('a').length,
+                    scripts: document.querySelectorAll('script').length,
+                };
+
+                // Quick security check
+                data.findings = [];
+
+                // Check for sensitive keywords
+                const body = document.body?.innerText || '';
+                const sensitive = ['password', 'token', 'api_key', 'secret', 'admin', 'debug', 'error', 'exception'];
+                sensitive.forEach(kw => {
+                    if (body.toLowerCase().includes(kw)) {
+                        data.findings.push('Contains: ' + kw);
+                    }
+                });
+
+                // Check for forms
+                if (data.forms > 0) {
+                    data.findings.push(data.forms + ' form(s) found');
+                }
+
+                return data;
+            })()
+        
+### 232401758 [bug_hunt]
+u
+                (() => {
+                    const data = {
+                        title: document.title,
+                        forms: [],
+                        links: [],
+                        inputs_outside_form: [],
+                        get_params: [],
+                        comments: [],
+                        js_urls: []
+                    };
+
+                    // Extract ALL forms with ALL fields
+                    document.querySelectorAll('form').forEach((form, fi) => {
+                        const fd = {
+                            index: fi,
+                            action: form.action || window.location.href,
+                            method: (form.method || 'GET').toUpperCase(),
+                            selector: form.id ? '#' + form.id : form.className ? '.' + form.className.split(' ')[0] : 'form:nth-child(' + (fi+1) + ')',
+                            inputs: []
+                        };
+                        form.querySelectorAll('input, textarea, select').forEach(inp => {
+                            fd.inputs.push({
+                                type: inp.type || inp.tagName.toLowerCase(),
+                                name: inp.name || null,
+                                id: inp.id || null,
+                                selector: inp.id ? '#' + inp.id : inp.name ? '[name="' + inp.name + '"]' : inp.tagName.toLowerCase(),
+                                value: inp.value || null,
+                                placeholder: inp.placeholder || null,
+                                required: inp.required || false,
+                                hidden: inp.type === 'hidden'
+                            });
+                        });
+                        data.forms.push(fd);
+                    });
+
+                    // Extract ALL links
+                    document.querySelectorAll('a[href], [src]').forEach(el => {
+                        const href = el.href || el.src || '';
+                        if (href && !href.startsWith('javascript:') && !href.startsWith('mailto:')) {
+                            data.links.push(href);
+                        }
+                    });
+
+                    // GET params from current URL
+                    new URL(window.location.href).searchParams.forEach((v, k) => {
+                        data.get_params.push(k);
+                    });
+
+                    // HTML comments (may contain sensitive info)
+                    const walker = document.createTreeWalker(document, NodeFilter.SHOW_COMMENT);
+                    let node;
+                    while ((node = walker.nextNode())) {
+                        const txt = node.textContent.trim();
+                        if (txt.length > 5) data.comments.push(txt.substring(0, 200));
+                    }
+
+                    // External JS files
+                    document.querySelectorAll('script[src]').forEach(s => {
+                        data.js_urls.push(s.src);
+                    });
+
+                    return data;
+                })()
+            
+### 232405280 [bug_hunt]
+u
+            (() => {
+                const ls = {}, ss = {};
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    ls[k] = localStorage.getItem(k)?.substring(0, 100);
+                }
+                for (let i = 0; i < sessionStorage.length; i++) {
+                    const k = sessionStorage.key(i);
+                    ss[k] = sessionStorage.getItem(k)?.substring(0, 100);
+                }
+                return {localStorage: ls, sessionStorage: ss};
+            })()
+        
+### 232406548 [bug_hunt]
+:nl(n:nlPnu
+=== ATTACK PLAN ===
+Now systematically attack each surface:
+1. Fuzz all GET params with sqli/xss/ssti payloads
+2. Fuzz all forms (especially login, search, upload)
+3. Test IDOR on numeric IDs in URLs
+4. Test file upload if upload forms found
+5. Test authentication bypass on login forms
+6. Check cookies missing HttpOnly/Secure flags
+7. Test any API endpoints found in JS
+
+### 232418189 [bug_hunt]
+u
+            () => {
+                const state = {
+                    url: window.location.href,
+                    title: document.title,
+                    viewport: {
+                        scrollY: window.scrollY,
+                        scrollHeight: document.body.scrollHeight,
+                        viewportHeight: window.innerHeight,
+                        canScrollDown: window.scrollY + window.innerHeight < document.body.scrollHeight - 10
+                    },
+                    buttons: [],
+                    links: [],
+                    forms: [],
+                    inputs: [],
+                    alerts: [],
+                    modals: [],
+                    errors: [],
+                    cookies_count: document.cookie.split(';').filter(c => c.trim()).length,
+                    has_localStorage: Object.keys(localStorage).length > 0,
+                    has_sessionStorage: Object.keys(sessionStorage).length > 0
+                };
+
+                const isVisible = (el) => {
+                    if (!el) return false;
+                    const rect = el.getBoundingClientRect();
+                    return rect.top < window.innerHeight && rect.bottom > 0 &&
+                           rect.left < window.innerWidth && rect.right > 0 &&
+                           el.offsetParent !== null;
+                };
+
+                const getSelector = (el) => {
+                    if (!el) return '';
+                    if (el.id) return '#' + el.id;
+                    if (el.name) return `[name="${el.name}"]`;
+                    if (el.className && typeof el.className === 'string') {
+                        const classes = el.className.trim().split(/\s+/).filter(c => c && !c.includes(':'));
+                        if (classes.length > 0) return '.' + classes[0];
+                    }
+                    const text = el.innerText?.trim().substring(0, 30);
+                    if (text) return `${el.tagName.toLowerCase()}:has-text("${text}")`;
+                    return el.tagName.toLowerCase();
+                };
+
+                // Collect buttons (limited for token efficiency)
+                const buttons = document.querySelectorAll('button, [role="button"], input[type="submit"], input[type="button"], a.btn, a.button');
+                let btnCount = 0;
+                buttons.forEach(el => {
+                    if (isVisible(el) && btnCount < 20) {
+                        state.buttons.push({
+                            text: (el.innerText || el.value || el.ariaLabel || '').trim().substring(0, 40),
+                            selector: getSelector(el),
+                            type: el.type || 'button',
+                            disabled: el.disabled || false
+                        });
+                        btnCount++;
+                    }
+                });
+
+                // Collect links (limited)
+                const links = document.querySelectorAll('a[href]');
+                let linkCount = 0;
+                links.forEach(el => {
+                    if (isVisible(el) && !el.href.startsWith('javascript:') && linkCount < 20) {
+                        const text = el.innerText?.trim() || el.title || '';
+                        if (text.length > 0) {
+                            state.links.push({
+                                text: text.substring(0, 40),
+                                href: el.href,
+                                selector: getSelector(el)
+                            });
+                            linkCount++;
+                        }
+                    }
+                });
+
+                // Collect forms with inputs
+                document.querySelectorAll('form').forEach((form, idx) => {
+                    if (idx >= 5) return; // Limit forms
+                    const formData = {
+                        index: idx,
+                        selector: getSelector(form),
+                        action: form.action || 'current',
+                        method: (form.method || 'GET').toUpperCase(),
+                        inputs: []
+                    };
+
+                    form.querySelectorAll('input, textarea, select').forEach(inp => {
+                        if (inp.type !== 'hidden' && formData.inputs.length < 10) {
+                            formData.inputs.push({
+                                type: inp.type || inp.tagName.toLowerCase(),
+                                name: inp.name || null,
+                                selector: getSelector(inp),
+                                placeholder: inp.placeholder || null,
+                                required: inp.required || false,
+                                label: inp.labels?.[0]?.innerText?.trim().substring(0, 30) || null
+                            });
+                        }
+                    });
+
+                    // Detect form purpose
+                    const formStr = (form.innerHTML + ' ' + form.action).toLowerCase();
+                    if (formStr.includes('login') || formStr.includes('signin')) {
+                        formData.purpose = 'LOGIN';
+                    } else if (formStr.includes('register') || formStr.includes('signup')) {
+                        formData.purpose = 'REGISTER';
+                    } else if (formStr.includes('search')) {
+                        formData.purpose = 'SEARCH';
+                    } else if (formStr.includes('upload') || form.querySelector('input[type="file"]')) {
+                        formData.purpose = 'UPLOAD';
+                    } else {
+                        formData.purpose = 'OTHER';
+                    }
+
+                    if (formData.inputs.length > 0) {
+                        state.forms.push(formData);
+                    }
+                });
+
+                // Detect alerts/errors
+                document.querySelectorAll('[role="alert"], .alert, .error, .warning, .notification').forEach(el => {
+                    if (isVisible(el) && state.alerts.length < 5) {
+                        state.alerts.push({
+                            text: el.innerText?.trim().substring(0, 100) || '',
+                            type: el.className || 'alert'
+                        });
+                    }
+                });
+
+                // Detect captcha presence
+                const captcha = {detected: false, types: [], selectors: []};
+                // reCAPTCHA v2/v3
+                if (document.querySelector('.g-recaptcha, [data-sitekey], #g-recaptcha-response, .grecaptcha-badge')) {
+                    captcha.detected = true;
+                    captcha.types.push('recaptcha');
+                    const el = document.querySelector('.g-recaptcha, [data-sitekey]');
+                    if (el) captcha.selectors.push(getSelector(el));
+                }
+                // hCaptcha
+                if (document.querySelector('.h-captcha, [data-hcaptcha-sitekey], iframe[src*="hcaptcha"]')) {
+                    captcha.detected = true;
+                    captcha.types.push('hcaptcha');
+                }
+                // Cloudflare Turnstile
+                if (document.querySelector('.cf-turnstile, [data-turnstile-sitekey], iframe[src*="challenges.cloudflare"]')) {
+                    captcha.detected = true;
+                    captcha.types.push('turnstile');
+                }
+                // Generic captcha inputs / images
+                const capInputs = document.querySelectorAll(
+                    'input[name*="captcha" i], input[id*="captcha" i], input[placeholder*="captcha" i], ' +
+                    'img[src*="captcha" i], img[alt*="captcha" i], img[id*="captcha" i], ' +
+                    '.captcha, #captcha, [class*="captcha" i]'
+                );
+                if (capInputs.length > 0) {
+                    captcha.detected = true;
+                    if (!captcha.types.includes('custom')) captcha.types.push('custom');
+                    capInputs.forEach(el => captcha.selectors.push(getSelector(el)));
+                }
+                // Simple math / text captcha (label or text containing "captcha")
+                document.querySelectorAll('label, span, p, div').forEach(el => {
+                    const t = (el.innerText || '').toLowerCase();
+                    if (t.includes('captcha') || t.includes('verify you are human') ||
+                        t.includes('are you a robot') || t.includes('not a robot') ||
+                        t.includes('security check') || t.includes('bot protection')) {
+                        captcha.detected = true;
+                        if (!captcha.types.includes('text_challenge')) captcha.types.push('text_challenge');
+                    }
+                });
+                state.captcha = captcha;
+
+                return state;
+            }
+        
+### 232434995 [bug_hunt]
+uNo endpoints to probe. Either pass a `plan` arg or run `extract_js_endpoints` first to populate session.discovered_endpoints.
+### 232442188 [bug_hunt]
+uMissing 'plan' parameter. Provide a list of step dicts, e.g.:
+[{"do":"navigate","url":"..."}, {"do":"click","text":"Login"}]
+### 232442399 [bug_hunt]
+uNo active browser session. Either:
+1. Start with: action='start_and_observe', url='...'
+2. Begin your plan with a navigate step: [{"do":"navigate","url":"..."}]
+### 232454304 [bug_hunt]
+uPlaywright package isn't importable. Ensure a system python3 is on PATH, run `pip install playwright`, then retry action='setup'.
+### 232455013 [bug_hunt]
+u). Investigate & fix: (1) ensure a system python3 is on PATH and run `pip install --upgrade cloakbrowser`; (2) first launch downloads a ~200 MB binary 
+### 232455168 [bug_hunt]
+ check network/disk and retry action='setup'; (3) if it keeps failing, run hunts with engine='playwright' (drives the system browser) meanwhile.
+### 232455490 [bug_hunt]
+u). Investigate & fix: install a system browser (Chrome/Edge/Firefox) OR run `playwright install chromium`, then retry action='setup'.
+### 232455845 [bug_hunt]
+u
+
+No usable browser. Install Google Chrome (in /Applications) from https://www.google.com/chrome/ and retry action='setup'.
+### 232455981 [bug_hunt]
+u
+
+Install a browser and retry action='setup':
+  Debian/Ubuntu: sudo apt install -y chromium-browser
+  Fedora/RHEL:   sudo dnf install -y chromium
+  Arch:          sudo pacman -S --noconfirm chromium
+### 232461703 [bug_hunt]
+u
+                (() => {
+                    // Try to find and report the checkbox iframe
+                    const iframes = document.querySelectorAll(
+                        'iframe[title*="reCAPTCHA"], iframe[title*="hCaptcha"], ' +
+                        'iframe[src*="recaptcha/api2/anchor"], iframe[src*="hcaptcha.com/captcha"]'
+                    );
+                    return iframes.length > 0;
+                })()
+            
+### 232462477 [bug_hunt]
+u
+                        (() => {
+                            const resp = document.querySelector(
+                                '#g-recaptcha-response, [name="g-recaptcha-response"], '  +
+                                '[name="h-captcha-response"], [name="cf-turnstile-response"]'
+                            );
+                            return resp ? resp.value.length : 0;
+                        })()
+                    
+### 232463121 [bug_hunt]
+u
+                (() => {
+                    // Try to find the grecaptcha callback
+                    if (typeof grecaptcha !== 'undefined') {
+                        try {
+                            // Try enterprise API
+                            const clients = grecaptcha.enterprise ?
+                                grecaptcha.enterprise.getResponse() :
+                                grecaptcha.getResponse();
+                            if (clients && clients.length > 0) {
+                                return {already_solved: true};
+                            }
+                        } catch(e) {}
+
+                        // Try invoking callback with dummy token (won't work with server validation)
+                        const widgets = document.querySelectorAll('.g-recaptcha');
+                        for (const w of widgets) {
+                            const cb = w.getAttribute('data-callback');
+                            if (cb && typeof window[cb] === 'function') {
+                                return {callback_found: cb};
+                            }
+                        }
+                    }
+                    return {no_callback: true};
+                })()
+            
+### 232464525 [bug_hunt]
+u
+                (() => {
+                    // Set a dummy token in the response textarea
+                    // This only works if the server doesn't validate the token
+                    const fields = document.querySelectorAll(
+                        '#g-recaptcha-response, [name="g-recaptcha-response"], ' +
+                        '[name="h-captcha-response"], [name="cf-turnstile-response"]'
+                    );
+                    let count = 0;
+                    fields.forEach(f => {
+                        if (!f.value || f.value.length === 0) {
+                            f.value = 'BYPASS_TOKEN_TEST_' + Date.now();
+                            // Make visible briefly to trigger any watchers
+                            f.style.display = 'block';
+                            setTimeout(() => { f.style.display = 'none'; }, 100);
+                            count++;
+                        }
+                    });
+                    return count;
+                })()
+            
+### 232466110 [bug_hunt]
+u
+                    (() => {
+                        const resp = document.querySelector(
+                            '#g-recaptcha-response, [name="g-recaptcha-response"], ' +
+                            '[name="h-captcha-response"], [name="cf-turnstile-response"]'
+                        );
+                        return resp ? resp.value.length : 0;
+                    })()
+                
+### 232466972 [bug_hunt]
+u
+Suggestions:
+- Solve manually in the visible browser window, then use 'observe'
+- Try submitting anyway (some captchas are client-side only)
+- Try navigating to a different page and coming back
+- Use a different endpoint that doesn't have captcha
+
+### 232467576 [bug_hunt]
+u
+            (() => {
+                const info = {
+                    detected: false,
+                    types: [],
+                    sitekey: null,
+                    iframeCount: 0,
+                    checkboxSelector: null,
+                    inputSelector: null,
+                    imageSelector: null,
+                    formSelector: null,
+                    mathChallenge: null,
+                    honeypots: [],
+                };
+
+                // --- reCAPTCHA ---
+                const reCap = document.querySelector('.g-recaptcha, [data-sitekey]');
+                if (reCap) {
+                    info.detected = true;
+                    info.types.push('recaptcha');
+                    info.sitekey = reCap.getAttribute('data-sitekey');
+                }
+                if (document.querySelector('iframe[src*="recaptcha"]')) {
+                    info.detected = true;
+                    if (!info.types.includes('recaptcha')) info.types.push('recaptcha');
+                    info.iframeCount++;
+                }
+                // reCAPTCHA checkbox
+                const recapCheckbox = document.querySelector(
+                    'iframe[title*="reCAPTCHA"], .recaptcha-checkbox, #recaptcha-anchor'
+                );
+                if (recapCheckbox) info.checkboxSelector = 'iframe[title*="reCAPTCHA"]';
+
+                // --- hCaptcha ---
+                const hCap = document.querySelector('.h-captcha, [data-hcaptcha-sitekey]');
+                if (hCap) {
+                    info.detected = true;
+                    info.types.push('hcaptcha');
+                    info.sitekey = hCap.getAttribute('data-hcaptcha-sitekey') || hCap.getAttribute('data-sitekey');
+                }
+                if (document.querySelector('iframe[src*="hcaptcha"]')) {
+                    info.detected = true;
+                    if (!info.types.includes('hcaptcha')) info.types.push('hcaptcha');
+                    info.iframeCount++;
+                }
+
+                // --- Cloudflare Turnstile ---
+                const turnstile = document.querySelector('.cf-turnstile, [data-turnstile-sitekey]');
+                if (turnstile) {
+                    info.detected = true;
+                    info.types.push('turnstile');
+                    info.sitekey = turnstile.getAttribute('data-turnstile-sitekey') || turnstile.getAttribute('data-sitekey');
+                }
+                if (document.querySelector('iframe[src*="challenges.cloudflare"]')) {
+                    info.detected = true;
+                    if (!info.types.includes('turnstile')) info.types.push('turnstile');
+                    info.iframeCount++;
+                }
+
+                // --- Simple image captcha ---
+                const capImg = document.querySelector(
+                    'img[src*="captcha" i], img[alt*="captcha" i], img[id*="captcha" i]'
+                );
+                if (capImg) {
+                    info.detected = true;
+                    if (!info.types.includes('image')) info.types.push('image');
+                    info.imageSelector = capImg.id ? '#' + capImg.id :
+                        capImg.className ? '.' + capImg.className.split(' ')[0] :
+                        'img[src*="captcha"]';
+                }
+
+                // --- Simple text / math captcha input ---
+                const capInput = document.querySelector(
+                    'input[name*="captcha" i], input[id*="captcha" i], input[placeholder*="captcha" i]'
+                );
+                if (capInput) {
+                    info.detected = true;
+                    if (!info.types.includes('custom')) info.types.push('custom');
+                    info.inputSelector = capInput.id ? '#' + capInput.id :
+                        capInput.name ? `[name="${capInput.name}"]` :
+                        'input[placeholder*="captcha"]';
+                }
+
+                // Math challenge: look for labels like "3 + 7 = ?" near captcha input
+                if (capInput) {
+                    const label = capInput.labels?.[0] || capInput.closest('div, p, label');
+                    if (label) {
+                        const txt = (label.innerText || '').trim();
+                        const mathMatch = txt.match(/(\d+)\s*([+\-*x
+### 232471846 [bug_hunt]
+])\s*(\d+)/);
+                        if (mathMatch) {
+                            info.mathChallenge = {
+                                expression: mathMatch[0],
+                                a: parseInt(mathMatch[1]),
+                                op: mathMatch[2],
+                                b: parseInt(mathMatch[3])
+                            };
+                            if (!info.types.includes('math')) info.types.push('math');
+                        }
+                    }
+                }
+
+                // --- Honeypot fields (hidden fields meant to trap bots) ---
+                document.querySelectorAll('input').forEach(inp => {
+                    const style = window.getComputedStyle(inp);
+                    const isHidden = style.display === 'none' || style.visibility === 'hidden' ||
+                        style.opacity === '0' || inp.offsetHeight === 0 ||
+                        (parseInt(style.height) === 0 && parseInt(style.width) === 0);
+                    const name = (inp.name || '').toLowerCase();
+                    const isLikelyHoneypot = isHidden && !inp.type?.match(/hidden/i) &&
+                        (name.includes('url') || name.includes('website') || name.includes('honey') ||
+                         name.includes('trap') || name.includes('pot') || name === '');
+                    if (isLikelyHoneypot) {
+                        info.honeypots.push({
+                            selector: inp.id ? '#' + inp.id : `[name="${inp.name}"]`,
+                            name: inp.name
+                        });
+                    }
+                });
+
+                // Form containing captcha
+                const capEl = reCap || hCap || turnstile || capInput || capImg;
+                if (capEl) {
+                    const form = capEl.closest('form');
+                    if (form) {
+                        info.formSelector = form.id ? '#' + form.id :
+                            form.className ? '.' + form.className.split(' ')[0] : 'form';
+                    }
+                }
+
+                return info;
+            })()
+        
+### 232476774 [bug_hunt]
+u
+                Array.from(document.querySelectorAll('a[href]'))
+                    .map(a => a.href)
+                    .filter(h => h && !h.startsWith('javascript:') && !h.startsWith('mailto:'))
+            
+### 232497828 [bug_hunt]
+u);
+                                if (!input) return false;
+                                const form = input.closest('form');
+                                if (!form) return false;
+                                const submitBtn = form.querySelector(
+                                    'button[type="submit"], input[type="submit"], button:not([type])'
+                                );
+                                if (submitBtn) {
+                                    submitBtn.click();
+                                    return true;
+                                }
+                                form.submit();
+                                return true;
+                            })()
+                        
+### 232571902 [bug_hunt]
+ucloakbrowser is installed but exposes no usable launch function (tried: cloakbrowser.launch_async, cloakbrowser.async_api.launch_async, cloakbrowser.launch). Reinstall with: pip install --upgrade cloakbrowser
+### 232595043 [bug_hunt]
+ no system Python found on PATH. Please install Python 3.10+ from python.org and run: pip install playwright && playwright install chromium
+### 232601665 [bug_hunt]
+u(?x)
+    (?:"|'|`)                                        # opening quote
+    (
+      (?:[a-zA-Z]{1,10}://|//)[^"'`/]{1,}\.[a-zA-Z]{2,}[^"'`]{0,}  # absolute
+      |
+      (?:/|\.\./|\./)[^"'`><,;| *()(%$^/\\\[\]][^"'`><,;|()]{1,}    # relative
+      |
+      [a-zA-Z0-9_\-/]{1,}/[a-zA-Z0-9_\-/]{1,}\.(?:[a-zA-Z]{1,4}|action)(?:[?/][^"'`|]{0,}|)
+      |
+      [a-zA-Z0-9_\-]{1,}\.(?:php|asp|aspx|jsp|json|action|html|js|txt|xml)(?:\?[^"'`|]{0,}|)
+    )
+    (?:"|'|`)                                        # closing quote
+    
+### 232608418 [bug_hunt]
+nurecord_finding: raw HTTP request that triggers the issue (Burp-style: request line, headers, blank line, body).
+### 232608548 [bug_hunt]
+Furecord_finding: set True ONLY after you have reproduced the issue with concrete proof. Only verified findings appear in the vulnerability panel.
+### 232608986 [bug_hunt]
+nuSteps for run_plan action. Each step: {"do": "navigate|click|type|fill_form|observe|screenshot|scroll|wait|execute_js|solve_captcha|record_finding|search_source|analyze_security|branch|loop|fuzz_inputs|log", ...params}. Example: [{"do":"navigate","url":"..."}, {"do":"fill_form","fields":{"#user":"admin","#pass":"test"},"submit":true}, {"do":"branch","if":{"url_contains":"/dashboard"},"then":[{"do":"record_finding","title":"Weak creds","severity":"critical"}]}]
+### 232609490 [bug_hunt]
+nuPayloads for fuzz_form: {input_selector: [payloads]} or {input_selector: "xss"|"sqli"|"ssti"}. If empty, auto-tests all text inputs with XSS + SQLi payloads.
+### 232609685 [bug_hunt]
+nuDetection rules for fuzz_form: {"xss": true, "sqli": true} uses built-in patterns. {"custom": ["regex1","regex2"]} for custom. Empty = all built-in patterns.
+### 232610417 [bug_hunt]
+nuFor fill_fields action: dict of {selector: value} to fill multiple inputs at once. Example: {"#username": "admin", "#password": "pass123", "[name=email]": "x@x.com"}. Use submit=True to submit after filling.
+### 232610793 [bug_hunt]
+nudiff_auth_contexts: strings only the owner's data contains (their email / user id / object number). A non-owner context whose response contains one is flagged.
+### 232610984 [bug_hunt]
+nuNamed auth context for set_auth_context. 'primary' is the default logged-in context; 'anon' is a fresh cookie-less context. Other names create new isolated contexts. Subsequent actions run against the active context.
+### 232611219 [bug_hunt]
+nuRun the bug-hunt session WITHOUT a visible browser window. True = headless (background), False = headed (window opens). Omit to inherit from Settings 
+### 232611503 [bug_hunt]
+nuBrowser engine. Omit to use the user's Settings choice (default 'auto' = the fast embedded browser on the desktop, which you can watch in the sidebar pane; it auto-escalates to cloakbrowser when needed). Values: 'auto', 'qtbrowser' (embedded), 'cloakbrowser' (stealth 
+### 232611776 [bug_hunt]
+ force this for anti-bot/WAF targets), 'playwright', 'chrome' (the user's OWN Chrome, signed in as they are: only when they ask for it, or a page needs their login and they agree; it stays in use until close or another engine). Prefer leaving this unset: the user can only watch the embedded pane. Choose another engine only when the pane can't do the job or the user asks.
+### 232640638 [bug_hunt]
+uBrowser session was closed (likely manually). Use action='start_and_observe' with a target URL to launch a fresh browser.
+### 232644900 [bug_hunt]
+uAI-DRIVEN browser automation (V2). Use 'start_and_observe' or 'auto_recon' for efficient batch operations. Supports login, navigation, form filling, captcha handling (auto-bypass + user fallback), security analysis - all with smart error recovery. Triggers: 'browser hunt', 'browser testing'. On the desktop it runs in XHack's built-in browser pane, which the user watches live: use it for ALL browsing 
+### 232645307 [bug_hunt]
+ never open pages in an outside browser (Chrome/Edge/Firefox, start/open/xdg-open) or a throwaway Selenium/Playwright script. For a separate login use set_auth_context (its own cookies, new tab in the same pane).
+### 232650017 [bug_hunt]
+u
+                (() => {
+                    const found = [];
+                    const dominated = new URL(window.location.href).hostname;
+
+                    // High-priority: Admin, login, API, config endpoints
+                    const highPriority = /admin|login|auth|api|config|dashboard|panel|manage|setting|upload|file|backup|debug|test|dev|staging/i;
+
+                    // Medium-priority: Forms, dynamic endpoints
+                    const mediumPriority = /search|query|user|account|profile|edit|delete|create|update|submit|process/i;
+
+                    // Check links
+                    document.querySelectorAll('a[href]').forEach(a => {
+                        try {
+                            const href = a.href;
+                            const url = new URL(href);
+
+                            // Same domain only
+                            if (url.hostname !== dominated) return;
+
+                            // Skip anchors, javascript, mailto
+                            if (href.startsWith('#') || href.startsWith('javascript:') || href.startsWith('mailto:')) return;
+
+                            const path = url.pathname + url.search;
+                            let priority = 'low';
+                            let reason = 'link';
+
+                            if (highPriority.test(path) || highPriority.test(a.innerText)) {
+                                priority = 'high';
+                                reason = 'sensitive_endpoint';
+                            } else if (mediumPriority.test(path)) {
+                                priority = 'medium';
+                                reason = 'dynamic_endpoint';
+                            }
+
+                            if (priority !== 'low') {
+                                found.push({url: href, reason, priority});
+                            }
+                        } catch {}
+                    });
+
+                    // Check forms
+                    document.querySelectorAll('form[action]').forEach(f => {
+                        try {
+                            const action = new URL(f.action, window.location.href).href;
+                            found.push({url: action, reason: 'form_action', priority: 'high'});
+                        } catch {}
+                    });
+
+                    // Check for API endpoints in scripts
+                    document.querySelectorAll('script').forEach(s => {
+                        const text = s.textContent || '';
+                        const apiMatches = text.match(/["'](\/api\/[^"']+)["']/g) || [];
+                        apiMatches.forEach(m => {
+                            const path = m.replace(/["']/g, '');
+                            try {
+                                const url = new URL(path, window.location.href).href;
+                                found.push({url, reason: 'api_endpoint', priority: 'high'});
+                            } catch {}
+                        });
+                    });
+
+                    // Dedupe and limit
+                    const seen = new Set();
+                    return found.filter(t => {
+                        if (seen.has(t.url)) return false;
+                        seen.add(t.url);
+                        return true;
+                    }).slice(0, 20);
+                })()
+            
+### 232659615 [bug_hunt_planner]
+u
+                (() => {
+                    const body = document.body;
+                    return {
+                        title: document.title,
+                        bodyLen: body ? body.innerHTML.length : 0,
+                        bodyText: (body ? body.innerText : '').substring(0, 500),
+                        url: window.location.href,
+                        hash: window.location.hash,
+                    };
+                })()
+            
+### 232660374 [bug_hunt_planner]
+u
+                    Array.from(document.querySelectorAll('meta')).map(
+                        m => ({name: m.name || m.httpEquiv, content: m.content})
+                    ).slice(0, 20)
+                
+### 232661792 [bug_hunt_planner]
+u
+                    (form) => {
+                        const inputs = [];
+                        form.querySelectorAll('input, textarea, select').forEach(el => {
+                            if (el.type === 'hidden' || el.type === 'submit' || el.type === 'button') return;
+                            inputs.push({
+                                selector: el.id ? '#' + el.id : (el.name ? '[name="' + el.name + '"]' : null),
+                                type: el.type || el.tagName.toLowerCase(),
+                                name: el.name || el.id || 'unknown',
+                            });
+                        });
+                        return {
+                            action: form.action,
+                            method: form.method,
+                            inputs: inputs.filter(i => i.selector),
+                        };
+                    }
+                    
+### 232687803 [cloud]
+uconsent to application|add oauth2permissiongrant|add service principal|add delegated permission|add app role assignment|add-serviceprincipal
+### 232693065 [bug_hunt]
+nu is a binary this tool won't auto-install. Install it with the OS package manager / release download (use bash or the install_tool tool), or fall back to CLI/python.
+### 232698283 [cloud]
+u<p class='muted' style='margin:8px 0 0;font-size:12px'>Detailed per-event stages were capped for readability 
+### 232700242 [cloud]
+u;
+      font-family:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+    .page{max-width:940px;margin:0 auto;padding:0 40px 64px}
+    h1,h2,h3{font-family:"Archivo",ui-sans-serif,system-ui,sans-serif;color:
+### 232700762 [cloud]
+u;color:#f5f2ee;font:600 11px/1 "IBM Plex Mono",monospace;
+      letter-spacing:2px;text-align:center;padding:8px;margin:0 -40px 0}
+    /* cover */
+    .cover{padding:40px 0 24px;border-bottom:1px solid 
+### 232701076 [cloud]
+u;font:700 12px/1 "Archivo";letter-spacing:3px;text-transform:uppercase}
+    .cover h1{font-size:34px;font-weight:800;letter-spacing:-.5px;margin:10px 0 6px}
+    .cover .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+      gap:14px 28px;margin-top:22px}
+    .cover .meta .k{color:
+### 232701476 [cloud]
+u;font-weight:600;margin-top:2px}
+    /* risk strip */
+    .risk{display:flex;align-items:center;gap:18px;margin:26px 0;padding:18px 22px;
+      background:
+### 232701781 [cloud]
+u}
+    /* stat row */
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:20px 0}
+    .stat{background:
+### 232701936 [cloud]
+u;border-radius:10px;padding:16px 14px;text-align:center}
+    .stat .n{font:800 26px/1 "Archivo"} .stat .l{color:
+### 232702050 [cloud]
+u;font-size:11px;text-transform:uppercase;margin-top:6px;letter-spacing:.5px}
+    /* sections */
+    section{margin:34px 0}
+    h2{font-size:16px;font-weight:700;letter-spacing:.3px;padding-bottom:8px;border-bottom:2px solid 
+### 232702276 [cloud]
+u;
+      display:flex;align-items:baseline;gap:12px;text-transform:uppercase}
+    .secnum{font-family:"IBM Plex Mono",monospace;color:
+### 232702475 [cloud]
+u;border-radius:10px;padding:18px 20px;margin-top:14px}
+    .kv{display:grid;grid-template-columns:170px 1fr;gap:8px 16px}
+    .kv .k{color:
+### 232702616 [cloud]
+u}
+    table{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px}
+    th{text-align:left;color:
+### 232702727 [cloud]
+u;font:600 10.5px/1.6 "Archivo";text-transform:uppercase;
+      letter-spacing:.5px;padding:8px 12px;border-bottom:2px solid 
+### 232703009 [cloud]
+u;border-radius:10px;padding:18px;margin-top:14px}
+    /* kill-chain stepper */
+    .kc{list-style:none;margin:4px 0 0;padding:0}
+    .kc .step{position:relative;display:flex;gap:14px;padding:10px 0 20px}
+    .kc .step:before{content:"";position:absolute;left:15px;top:36px;bottom:-4px;width:2px;background:
+### 232703317 [cloud]
+u}
+    .kc .step:last-child:before{display:none}
+    .kc .badge{flex:0 0 32px;height:32px;border-radius:50%;background:var(--c);color:#fff;
+      font:800 14px/32px "Archivo",sans-serif;text-align:center;z-index:1}
+    .kc .body{flex:1;min-width:0}
+    .kc .head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .kc .stage-n{font:700 10.5px/1 "Archivo",sans-serif;color:
+### 232703765 [cloud]
+u;border-radius:5px;padding:2px 7px}
+    .kc .tac{font:700 12px/1 "Archivo",sans-serif;letter-spacing:.5px;text-transform:uppercase;color:var(--c)}
+    .kc .span{font-size:11px;color:
+### 232703949 [cloud]
+u;
+      border-radius:20px;padding:1px 9px;font-family:"IBM Plex Mono",monospace;margin-left:auto}
+    .kc .tech{font-size:11px;color:
+### 232704251 [cloud]
+u;word-break:break-word}
+    .kc .meta{font-size:11.5px;margin-top:3px}
+    /* collapsibles */
+    details{margin-top:14px;border:1px solid 
+### 232704425 [cloud]
+u;overflow:hidden}
+    details>summary{cursor:pointer;padding:12px 16px;font:600 12.5px/1.4 "Archivo",sans-serif;
+      color:
+### 232704552 [cloud]
+u;list-style:none;user-select:none}
+    details>summary::-webkit-details-marker{display:none}
+    details>summary:before{content:"\25B8  ";color:
+### 232704775 [cloud]
+u}
+    details .inner{padding:2px 16px 16px}
+    details summary .muted{font-weight:400}
+    .chip{display:inline-block;background:#f5f2ee;border:1px solid 
+### 232704932 [cloud]
+u;border-radius:6px;
+      padding:3px 9px;margin:3px 3px 0 0;font-size:12px}
+    /* timeline */
+    .tl .ev{border-left:2px solid 
+### 232705064 [cloud]
+u;padding:0 0 16px 18px;position:relative;margin-left:4px}
+    .tl .ev:before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;
+      background:#fff;border:2px solid 
+### 232705419 [cloud]
+u;font-size:11.5px}
+    /* tables scroll instead of squishing on narrow screens */
+    .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    @media (max-width:640px){
+      .page{padding:0 16px 44px}
+      .cls{margin:0 -16px;letter-spacing:1px;font-size:10px}
+      .cover{padding:24px 0 16px}
+      .cover h1{font-size:24px}
+      .cover .logo{height:38px}
+      section{margin:26px 0}
+      h2{font-size:15px}
+      .card{padding:14px}
+      .kv{grid-template-columns:1fr;gap:1px 0}
+      .kv .k{margin-top:9px}
+      .risk{flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px}
+      .stat .n{font-size:22px}
+      table{font-size:12px}
+      th,td{padding:8px}
+      .tbl table{min-width:560px}
+      .kc .step{padding:9px 0 18px}
+    }
+    @media print{.cls{margin:0} body{background:#fff} details{border:none} details[open]>summary{display:none}}
+    
+### 232710943 [cloud]
+u<p class='muted'>(Pass your prioritized remediation + containment steps via <code>recommendations</code>.)</p>
+### 232717337 [cloud]
+uDISCOVERY: 'detect' (what clouds/CLIs/tools/log paths are reachable here), 'whoami' (identity+permissions), 'inventory' (resources). POSTURE: 'assess' (misconfig/compliance via Prowler/Steampipe/CLI 
+### 232717540 [cloud]
+ you choose controls), 'config_get' (pull one resource/policy). LOGS: 'logs' (ingest a source/file/dir/stdin into the session store), 'parse' (register a parser for a custom/unknown format), 'query' (run YOUR query over stored events), 'search' (IOC/keyword sweep). HUNT/DFIR: 'timeline' (chronological view), 'pivot' (expand around an actor/ip/resource), 'correlate' (join across sources), 'enrich' (ip->asn/geo/intel), 'hunt' (apply YOUR sigma/rule), 'firstmoment' (earliest attributable malicious event = entry point). OUTPUT: 'finding' (record one, maps to the Vulnerabilities panel), 'report' (render the standardized audit/IR report), 'evidence' (list stored events), 'status', 'note', 'clear' (wipe this session's cloud events). RESPONSE: 'respond' (containment 
+### 232718739 [cloud]
+nuLog source: a service name (cloudtrail, guardduty, entra_signin, m365_ual, gcp_audit, k8s_audit...), a FILE/DIR/glob path, '-' for stdin, or a URL.
+### 232719106 [cloud]
+nuYOUR custom column/field mapping for 'logs'/'parse', applied ON TOP of auto-detection so you can fix whatever it missed. Map an event field to the source column name (CSV header) or JSON path. Event fields: ts, actor_principal, actor_account, actor_ip, actor_user_agent, action, target, outcome, severity. Example for an M365 message trace whose IP column is non-standard: {"actor_ip": "FromIP", "ts": "Received", "action": "Status"}. Matching is case/separator-insensitive; dotted paths work for nested JSON (e.g. "properties.callerIp").
+### 232719743 [cloud]
+ a safety valve so a huge file can't hang the agent. When the cap is hit, ingestion stops and the result is a 'warning' telling you to narrow with time_from/time_to (e.g. '-24h') or a tighter source/glob. Raise it deliberately for a full sweep.
+### 232720002 [cloud]
+nuYOUR query. Interpreted per engine: SQL (steampipe/athena), JMESPath, regex, or a field predicate over stored events.
+### 232720468 [cloud]
+nuFor action='chain': YOUR explicit attack-chain steps, each {tactic, technique, ts, actor, action, target, evidence:[event_ids], note}. Omit to auto-build the chain from the stored, correlated events.
+### 232721467 [cloud]
+nuFor action='report': YOUR prioritized remediation / containment steps, ordered. You author them from your investigation 
+### 232721771 [cloud]
+ analyst remarks the standard layout doesn't cover (e.g. 'Did the attacker exfiltrate?', 'What did NOT happen', 'Attribution'). Body is PLAIN TEXT (escaped for safety): blank lines start new paragraphs, lines starting '- ' become bullets. No HTML.
+### 232722060 [cloud]
+nuFor action='report': YOUR attacker-profile attributes as {label: value}, e.g. {'Egress IP':'1.2.3.4 (Chicago, AS206092)', 'Technique':'AiTM PRT replay', 'Identity used':'stolen token'}. Rendered as the Attacker profile table. Omit to auto-derive a basic profile from the extracted IOCs.
+### 232722361 [cloud]
+tuRead-only (default). Audits/forensics never mutate the target unless you set read_only=False AND approve_write.
+### 232722494 [cloud]
+FuRequired (with read_only=False) for action='respond' or any state-changing operation. Still prompts for approval.
+### 232743410 [cloud]
+uInventory delegates to the provider CLI / Steampipe. Prefer: assess (posture) for findings, or run a specific list command via bash. Detected environment attached.
+### 232744039 [cloud]
+uNo posture engine ready. Options: install Prowler (engine='prowler' auto-installs), use Steampipe SQL, or run provider CLI checks via bash. YOU choose the controls (CIS/SOC2/etc.).
+### 232744301 [cloud]
+uPull the specific resource config via the provider CLI (bash) or Steampipe, then feed it back for analysis. Give scope=<resource id/arn>.
+### 232745145 [cloud]
+w'u' is a cloud service. Export it via the provider CLI (bash) to a file/JSON, then ingest that file/stdin here 
+### 232745260 [cloud]
+ e.g. `aws cloudtrail lookup-events ... > ct.json` then cloud(action='logs', source='ct.json'). This keeps creds in your CLI session.
+### 232745488 [cloud]
+ the source has more. Narrow it (time_from/time_to like '-24h', a tighter source/glob), or raise max_events for a full sweep, then re-run.
+### 232751179 [cloud]
+uContainment is gated. To proceed set read_only=False AND approve_write=True, and run the actual change as an explicit, user-approved bash command (e.g. `aws iam update-access-key --status Inactive ...`). This tool records intent but never mutates cloud resources itself.
+### 232754052 [cloud]
+uCloud security audit + incident-response / log-hunting across AWS, Azure/Entra/M365, GCP, Kubernetes, and ANY custom logs. One tool, many actions: detect/whoami/inventory, assess (CSPM), logs/parse/query/search (sweep + normalize logs into a session-bound timeline), timeline/pivot/correlate/enrich/hunt/firstmoment (find the attacker, entry point and the exact moment), finding/report (standardized output). No hardcoded payloads 
+### 232754487 [cloud]
+ YOU decide sources, queries and Sigma/rules, and you may combine this with bash/python/internet_search. Read-only by default; containment needs read_only=False + approve_write. All records persist in this chat session.
+### 232770919 [cohunter]
+uWhat to do. Manage: create/edit/delete; list (shows each teammate's ROLE, so route to the one it's made for)/status. Dispatch: use (run a task 
+### 232771066 [cohunter]
+ returns a run id, runs in the background), send (steer a running CoHunter). Talk: message (message a TEAMMATE 
+### 232771180 [cohunter]
+ share a finding, ask, trade an update; reaches them mid-task or wakes them to reply). Team board: post (share on the shared board the whole team sees), board (read it). Control: select/deselect/pause/resume/stop. Learn: remember. Report: ping (short update to the main chat, surfaced after its current step).
+### 232771505 [cohunter]
+uLiteral['create', 'edit', 'delete', 'list', 'status', 'use', 'send', 'message', 'post', 'board', 'select', 'deselect', 'pause', 'resume', 'stop', 'remember', 'ping']
+### 232772629 [cohunter]
+ persistent, autonomous teammates you build once and reuse. Each CoHunter has its own persona, its own self-learning memory, and a tool-call budget you set. Actions: create (build one 
+### 232772816 [cohunter]
+ ask the user for a name, role/instructions, and a tool-call budget first), edit, delete (needs confirm=true), list, status; use (dispatch a task 
+### 232772965 [cohunter]
+ returns a run id and runs in the background), send (steer a running one); select/deselect, pause/resume/stop; remember (save a lesson/preference to a CoHunter's memory). Dispatching never blocks your turn. When a CoHunter itself calls this tool it may only hand off (use/send) to another CoHunter or record memory.
+### 232781152 [collaborator]
+unew_payload = make a unique callback address to embed in a request. poll = fetch interactions that came back (all payloads, or one). get = the full raw request / DNS record of one interaction. list = your payloads and their hit counts (includes ones the user made in the Collaborator window).
+### 232781817 [collaborator]
+nunew_payload: where callbacks are received. auto (default) = public interactsh servers (DNS+HTTP/S), falling back across servers, then the user's own interactsh if configured. interactsh_self = the user's own interactsh server. webhook_site = webhook.site (HTTP only). xhack_link = the user's XHack remote link (HTTP/S only; use it when a target blocks oast.* domains; needs remote access ON 
+### 232782826 [collaborator]
+ blind SSRF, XXE, command injection, SSTI, blind XSS, DNS exfil. new_payload gives a unique host/URL to put in the request; then poll to see who called back (source IP, DNS query, full HTTP request); get returns one interaction in full. To prove a blind finding, log it with log_vulnerability(verify_method='oob', oob_payload_id=...). Providers: public interactsh (default), your own interactsh, webhook.site, or the user's XHack link (provider='xhack_link', needs Remote on). Callbacks can arrive late 
+### 232792339 [adb_control]
+u) pushed to /data/local/tmp/frida-server and started in background. If start failed, the device probably isn't rooted 
+### 232795971 [frida_run]
+uFrida action. `version` is a quick health-check; `push_server` downloads + pushes frida-server to a connected Android device; `list_processes` enumerates; `attach`/`spawn` run a hook script.
+### 232797013 [frida_run]
+uFrida runtime instrumentation. Actions: version (sanity), push_server (download + push matching frida-server to a rooted Android device), list_processes, attach (hook a running app with an inline JS script), spawn (launch app fresh under Frida). Captures `send()` events from the script and returns them. Requires `frida-tools` (run mobile_setup first).
+### 232802009 [grep]
+uNeither ripgrep (rg) nor grep is installed. Please install ripgrep: https://github.com/BurntSushi/ripgrep#installation
+### 232806061 [grep]
+uRecursively search files for a regex pattern using ripgrep (rg) or grep. Respects .gitignore and .codeignore files by default when using ripgrep.
+### 232813062 [hunt_map]
+ubrief = the user's choices for a program (out of scope, priority, rules, notes, what they already tested) + coverage + untested endpoints. READ IT before hunting a program and follow it. endpoint = everything known about one endpoint (params, tests so far, findings, the user's note). start = say you are testing a bug class on an endpoint now (shows as running). mark = record the outcome of a check (clean / finding / skipped) 
+### 232813495 [hunt_map]
+ do this after every real check so coverage is accurate. suggest = ask the user to change a choice (e.g. allow an out-of-scope endpoint); you cannot change their choices yourself.
+### 232814646 [hunt_map]
+ out of scope, priority, rules (rate limit, read only, no DELETE), notes and what they already tested. Call brief before hunting a program and obey it; requests to out-of-scope targets are blocked. Record every check with mark (clean / finding / skipped) so the user can see coverage. If you think a choice is wrong, use suggest 
+### 232817163 [install_tool]
+u on this platform. Either install it manually + put it on PATH, or add an entry to xhack/core/shell/tools_catalog.py.
+### 232819804 [install_tool]
+uLiteral['auto', 'scoop', 'winget', 'choco', 'brew', 'apt', 'dnf', 'pacman', 'apk', 'pipx', 'pip', 'go', 'cargo']
+### 232820258 [install_tool]
+) using the host's package manager. Picks the right PM automatically (scoop / winget / choco on Windows, brew on macOS, apt / dnf / pacman on Linux, with pipx / go / cargo as cross-platform fallbacks). Idempotent: skips if the tool is already installed unless force=True.
+### 232822880 [internet_search]
+u searches per session). This limit prevents excessive API usage. Use the results from previous searches, or raise `[tools.internet_search] max_per_session` in ~/.xhack/config.toml.
+### 232826754 [internet_search]
+uSearch the internet using DuckDuckGo. Use for ANY type of web search: documentation, tutorials, news, products, reviews, research, recipes, travel, entertainment, sports, weather, stocks, how-to guides, comparisons, latest updates, and any other information needs. Returns search results with title, URL, and description.
+### 232839594 [ipa_analyze]
+uPipeline steps. Default = all. Available: info_plist, entitlements, ats, url_schemes, provisioning, mach_o, secrets, frameworks.
+### 232840146 [ipa_analyze]
+uStatic analysis of an iOS .ipa: Info.plist, entitlements, App Transport Security, URL schemes, embedded provisioning profile, Mach-O walk (imports / exports / encryption flag), secret regex sweep, embedded frameworks. Honest about static-only limits (encrypted binaries / dynamic analysis need a jailbroken iOS device or a Mac). Drop to raw `bash` with `otool`/`codesign`/`class-dump` when you need something this tool doesn't expose.
+### 232847772 [bug_hunt]
+FuNo JS to scan. Pass `url` / `urls`, run `bug_hunt(action="start_and_observe", url=...)` to populate the network log, or `js_hunter(action="read_js", url=...)` to manually cache files first.
+### 232854471 [js_hunter]
+u. Tried browser context (needs an open bug_hunt session) and direct httpx. Confirm the URL and that the host is reachable.
+### 232855898 [js_hunter]
+FuNo JS to scan. Either pass `url` / `urls`, run `bug_hunt(action="start_and_observe")` to populate the network log, or `read_js` to manually cache files first.
+### 232871866 [js_hunter]
+ scan ARBITRARY text content the agent already has
+                        (e.g., a chunk read via read_file, a captured response
+                        body, an inline snippet). The AI takes the final call
+                        on whether a candidate is a real exposure.
+  extract_endpoints  
+### 232872165 [js_hunter]
+ fetch every JS file (via `url`/`urls`, the cache, or the
+                        active session's network log) and run the LinkFinder
+                        regex to surface URL/path endpoints, attributed back to
+                        the JS file each one came from. Each fetch is logged in
+                        the Repeater capture log.
+  get_finding        
+### 232873180 [js_hunter]
+nuOptional human-readable label for scan_text content (file path, response URL, etc.). Used in finding `seen_in` lists.
+### 232873380 [js_hunter]
+nuRestrict scan to these rule categories. Allowed: cloud, saas, crypto, db, webhooks, generic, js_specific, dom_sinks, entropy. Default: all.
+### 232874864 [js_hunter]
+uHard cap on how many JS files one scan_secrets call will process. Modern SPAs ship 50+ chunks; without a cap a single scan torches the budget.
+### 232900093 [js_hunter]
+uJavaScript file inspection + secret discovery. Use for: (1) chunked reading of remote JS bundles via offset/limit, (2) scanning JS for hardcoded credentials / API keys / JWTs / private keys / DOM-XSS sinks, (3) drilling into specific findings by id. Token-efficient: scan results are returned as a digest with a top-N summary; use action='get_finding' for full per-finding detail.
+### 232902983 [launch_agent]
+u. Its report will be delivered into this chat when it finishes; or background_task(action='wait', task_ids=['
+### 232903717 [launch_agent]
+uType of agent to launch. recon: subdomain enum, port scanning, OSINT. scanner: vulnerability scanning, fuzzing, OWASP Top 10. exploit: verify vulnerabilities, create PoC. full_hunt: complete recon
+### 232903924 [launch_agent]
+exploit pipeline. custom: define your own agent with custom_prompt. explore: READ-ONLY explorer for a codebase or files (search and read only; it cannot edit, run shell or launch agents). Put the brief in custom_prompt and the repo path or area in target.
+### 232904502 [launch_agent]
+nuWait for the agent and get its report back as this tool's result (default: yes for 'explore', no for the others). For several explorers at once, launch each with wait=false, then background_task(action='wait', task_ids=[...]).
+### 232905233 [launch_agent]
+uLaunch a long-running autonomous sub-agent (recon / scanner / exploit / full_hunt / custom). USE ONLY FOR BIG, AUTONOMOUS, MULTI-STEP WORK that would take 10+ minutes and that the user explicitly delegated. DO NOT use for: a single recon turn, a single URL fetch, a single tool the main agent could just call directly, or any task that fits inside one chat response. The user already has you (the main agent) 
+### 232905646 [launch_agent]
+ spawning a sub-agent for routine work duplicates effort, eats their budget, and clutters the UI. Spawn at most ONE sub-agent per high-level user instruction; if you find yourself wanting two, you almost certainly should be doing the work directly instead. Once spawned, monitor via background_task(action='status') and wait 
+### 232905974 [launch_agent]
+ do NOT spawn a second one for the same request. EXCEPTION, software work: agent_type='explore' is a cheap READ-ONLY explorer. Use it (up to three in parallel, each with a self-contained brief) to map different areas of a large codebase at once; never for a single lookup you can do yourself. Launch an agent that may change files only when the user explicitly asked for delegated edits.
+### 232914798 [log_vulnerability]
+u. Write every section out in full (see the tool description). If it cannot be machine-reproduced, set verify_method='manual' but still give description, impact, reproduction, remediation, cwe and cvss.
+### 232915403 [log_vulnerability]
+ lower the CVSS score and vector to match. A missing header / version banner / theoretical issue is info or low, never high/critical.
+### 232918989 [log_vulnerability]
+ulog = record a NEW finding (default; it is reproduced automatically). update = edit an EXISTING finding by vuln_id (re-reproduced when you change the request/expectations). delete = RETRACT a finding by vuln_id 
+### 232919204 [log_vulnerability]
+ use it when later checks disprove one. verify = re-run the reproduction for vuln_id. report = return the ready-to-submit HackerOne/Bugcrowd report for vuln_id (see report_format).
+### 232919553 [log_vulnerability]
+nuShort, specific title, e.g. 'SQL Injection authentication bypass in login.aspx (tbUsername)'. Name the vuln class + the exact location/param. Required when action=log.
+### 232919799 [log_vulnerability]
+ do not inflate. Anchor to the CVSS v4 base score:
+  critical (9.0-10.0): unauth RCE, full auth bypass, SQLi dumping the DB, mass account takeover.
+  high (7.0-8.9): stored XSS in a sensitive context, IDOR exposing other users' data, SSRF to internal services, privilege escalation.
+  medium (4.0-6.9): reflected XSS, CSRF on a state-changing action, moderate info disclosure, open redirect.
+  low (0.1-3.9): verbose errors, minor info leaks, self-XSS, missing hardening with only theoretical impact.
+  info (0.0): best-practice / hardening notes with no direct security impact (missing headers, version banners) 
+### 232920415 [log_vulnerability]
+ NOT a vulnerability.
+A missing security header, a version banner, or an unproven/theoretical issue is info/low 
+### 232920785 [log_vulnerability]
+nuCVSS v4.0 base score, e.g. '9.3'. MUST be consistent with the severity band (critical 9.0-10, high 7-8.9, medium 4-6.9, low 0.1-3.9, info 0). Compute it honestly from the vector 
+### 232921503 [log_vulnerability]
+ what an attacker actually gains (data read/written, accounts taken over, code executed, privileges gained) and the business consequence. Not one line 
+### 232921745 [log_vulnerability]
+ the root cause (e.g. untrusted input concatenated into a SQL query with no parameterisation), the affected component, and the conditions needed to trigger it. Several sentences.
+### 232921949 [log_vulnerability]
+ the concrete evidence a reviewer can check. Include the EXACT commands/requests you ran (curl/sqlmap/the raw HTTP) AND the observed responses, ideally as a differential (control vs payload): the benign input's result vs the malicious input's result, with status codes / reflected strings / DB errors / extracted data. This is what makes the finding REAL and is REQUIRED to mark it verified.
+### 232922486 [log_vulnerability]
+ expected result at each step). For browser findings include BOTH the UI navigation AND the direct request. Do NOT just restate the proof.
+### 232922648 [log_vulnerability]
+ the specific, actionable remediation (e.g. use parameterised queries / prepared statements for this query; validate & allow-list input; add authZ check), not a generic platitude. Mention defence-in-depth where relevant.
+### 232922898 [log_vulnerability]
+ OWASP/CWE/vendor advisory URLs backing the class + fix, e.g. ['https://owasp.org/www-community/attacks/SQL_Injection'].
+### 232923414 [log_vulnerability]
+uHow the tool reproduces the finding. http = replay burp_request twice + control_request once and check the expect_* conditions (payload must show the effect, control must not). oob = check the Collaborator recorded an interaction for oob_payload_id. browser = open verify_url in a fresh browser tab and require a JS dialog (or expect_contains in the live DOM). manual = cannot be machine-reproduced (code review, local) 
+### 232923838 [log_vulnerability]
+ stays NOT VERIFIED. auto = http if burp_request + an expectation are given, else oob if oob_payload_id, else browser if verify_url, else manual.
+### 232924039 [log_vulnerability]
+nuRaw benign twin of burp_request (same request with a harmless value, or as another/no user). Its response must NOT show the effect. Required for status- or timing-only checks.
+### 232924272 [log_vulnerability]
+ e.g. another account's email/id (IDOR), an evaluated expression (SSTI), a DB error/version (SQLi), your unescaped marker (XSS). Checked in response headers + body.
+### 232924670 [log_vulnerability]
+nuTime-based proof: the payload must take at least this long and the control must be faster (blind SQLi / command injection).
+### 232924819 [log_vulnerability]
+nuScheme+host to use when burp_request has a relative target and no Host header, e.g. 'https://app.target.com'.
+### 232925031 [log_vulnerability]
+nuFor verify_method=browser: the URL that triggers the issue when opened (e.g. the reflected/stored XSS page).
+### 232925144 [log_vulnerability]
+nuCVSS v3.1 vector too (many programs still score in 3.1), e.g. 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N'.
+### 232925750 [log_vulnerability]
+ not one or two lines. action=log (default) creates a new one; action=update edits an existing finding by vuln_id (promote suspected->confirmed, add a proof screenshot, fix a field); action=delete retracts a disproven finding by vuln_id. Global 
+### 232925998 [log_vulnerability]
+ use it whether you found the issue via curl/sqlmap/nuclei, a bash PoC, code review, or the browser.
+A logged finding MUST include ALL of these, each written out in full:
+  
+### 232926298 [log_vulnerability]
+ do NOT inflate: a missing header / version banner / theoretical issue is info/low, never high/critical; severity must match the CVSS band.
+  
+### 232926593 [log_vulnerability]
+ HOW YOU PROVED IT: the exact commands/requests you ran and the observed responses, ideally a control-vs-payload differential (benign input's result vs malicious input's result)
+  
+### 232926890 [log_vulnerability]
+ location/param/url + references, and (browser findings) a screenshot.
+The tool REPRODUCES every finding (verify_method): give burp_request + control_request + an expect_* condition for HTTP bugs, oob_payload_id for blind bugs, verify_url for browser-only bugs. It is verified only if the reproduction succeeds 
+### 232927259 [log_vulnerability]
+ fill every section. Put BOTH the UI-navigation steps AND the direct request in the reproduction for browser findings; omit the screenshot only for agent-direct (curl/sqlmap) findings. Only verified findings (with proof) appear in the panel. Update/retract instead of logging duplicates.
+### 232937826 [mcp_tool]
+ your recon step; it also pins tool metadata for later rug-pull detection. list_tools / list_resources / read_resource (resource_uri) / list_prompts / get_prompt (prompt_name) = granular enumeration. call_tool = invoke a tool with YOUR arguments (this is how you test 
+### 232938097 [mcp_tool]
+ supply your own crafted inputs and read the response). check_rugpull = re-enumerate and diff against the pinned metadata to detect silent changes. save_server = persist the target to config. records = list this session's saved MCP records.
+### 232949238 [mcp_tool]
+uConnect to Model Context Protocol (MCP) servers and security-test them. CLIENT: 'connect' handshakes + enumerates a server (tools+schemas, resources, prompts, instructions) 
+### 232949415 [mcp_tool]
+ your recon step; then use list_tools/list_resources/read_resource/list_prompts/get_prompt to inspect, and call_tool to invoke a tool with YOUR OWN arguments. PENTEST: there is no auto-scanner 
+### 232949611 [mcp_tool]
+ you drive it. Read the tool schemas and craft your own payloads (command injection, SSRF, path traversal, SQLi, auth/scope, prompt-injection in tool descriptions, etc.) as call_tool arguments and judge the responses, per the OWASP MCP Top 10. 'check_rugpull' re-enumerates and diffs tool metadata against the pin taken on connect (silent metadata change = rug-pull). Transports: stdio (command) and streamable-http (url). Every action is recorded to the session DB; log confirmed issues with log_vulnerability.
+### 232959054 [memory]
+ulist: index of saved entries. read: everything, or one entry with id. add: save a new entry (title + content, optional type and why). update: change an entry by id (only the fields you pass). remove: delete an outdated or wrong entry by id. append: quick note, titled from its first line. write: replace the whole file (restructuring only).
+### 232959982 [memory]
+uThis project's long-term memory (auto-loaded at session start; an index when it grows large). Entries have an id, type (decision/preference/fact/reference), title and optional why. Save decisions, the user's preferences and corrections, confirmed facts and where things live. UPDATE or REMOVE an entry when it is outdated instead of adding a contradicting one. Never store secrets, API keys, passwords or target credentials. No permission required.
+### 232965398 [adb_control]
+uset -e; WORK=$HOME/.xhack/jadx-install; mkdir -p "$WORK" && cd "$WORK"; JADX_VERSION=$(curl -fsSL   "https://api.github.com/repos/skylot/jadx/releases/latest"   | grep -Po '"tag_name":\s*"v\K[0-9.]+'); test -n "$JADX_VERSION" || { echo 'could not resolve jadx version'; exit 2; }; echo "installing jadx $JADX_VERSION"; if [ ! -d "$HOME/jadx-$JADX_VERSION" ]; then   curl -fsSL -o jadx.zip     "https://github.com/skylot/jadx/releases/latest/download/jadx-${JADX_VERSION}.zip";   rm -rf "$HOME/jadx-$JADX_VERSION";   mkdir -p "$HOME/jadx-$JADX_VERSION";   unzip -q jadx.zip -d "$HOME/jadx-$JADX_VERSION";   rm -f jadx.zip; fi; ln -sfn "$HOME/jadx-$JADX_VERSION" "$HOME/jadx"; mkdir -p "$HOME/.local/bin"; ln -sf "$HOME/jadx/bin/jadx" "$HOME/.local/bin/jadx"; ln -sf "$HOME/jadx/bin/jadx-gui" "$HOME/.local/bin/jadx-gui"; echo "installed_to=$HOME/jadx"; echo "version=$JADX_VERSION"; echo "path_link=$HOME/.local/bin/jadx"; "$HOME/.local/bin/jadx" --version 2>&1 | head -1
+### 232966590 [adb_control]
+u (symlinked at ~/.local/bin/jadx). If that's not on PATH in your shell, add: export PATH="$HOME/.local/bin:$PATH"
+### 232967257 [adb_control]
+ufrida_server skipped: no Android device connected. Connect a rooted device and re-run mobile_setup with actions=['frida_server'].
+### 232969102 [mobile_setup]
+uSub-actions to run. By default skips frida_server (it needs a connected device); add explicitly when one is attached.
+### 232969825 [mobile_setup]
+uBootstrap the mobile-pentest stack. Actions:
+  - pip_packages: androguard, lief, frida-tools, apkleaks, asn1crypto, pyaxmlparser
+  - platform_tools: download Google's adb / aapt2 / etc. (~15 MB zip)
+  - frida_server: download + push matching frida-server to a connected device
+  - jadx: install jadx from the official skylot/jadx release (latest tag via the GitHub API), unzip to ~/jadx-<ver>, symlink to ~/.local/bin/jadx (no sudo needed)
+Idempotent 
+### 232970280 [mobile_setup]
+ call before any other mobile tool to make sure everything's ready. Safe to re-run; each action skips work that's already done.
+### 232977054 [powershell]
+ it has no TTY, so any `sudo` inside will hang.
+
+Call the **shell** tool with action='run' and pass the Linux command directly. shell auto-routes Linux-only verbs (apt-get, systemctl, 
+### 232977241 [powershell]
+) to WSL bash, handles sudo via the Qt password prompt, and returns structured error info if anything goes wrong. Example:
+  shell(action='run', command='sudo apt-get install -y nmap')
+### 232979267 [powershell]
+u
+    ^\s*                       # leading whitespace
+    (?:&\s*)?                  # optional PowerShell call operator
+    ['"]?wsl(?:\.exe)?['"]?    # wsl or wsl.exe (optionally quoted)
+    (?:\s+-e)?                 # optional -e flag
+    \s+['"]?bash['"]?          # bash (optionally quoted)
+    (?:\s+-[clis]+)?           # optional bash flags (-c / -l / -i / -s)
+    \b
+    
+### 232981628 [powershell]
+uPowershell command to execute. Can be cmdlets (Get-Process), scripts, or Windows commands (ipconfig, systeminfo).
+### 232981760 [powershell]
+nuOverride default timeout in seconds. Use higher values for long-running commands like scans (e.g., 300 for nmap).
+### 232982097 [powershell]
+uRun a PowerShell command. Best for Windows-specific work: cmdlets (Get-Process, Get-Service, Get-WmiObject), the registry, WMI, and Active Directory. For HTTP/API testing and general offensive tooling prefer bash (curl/httpx/nuclei/sqlmap or a custom script); use bug_hunt for browser-driven web app testing.
+### 232987217 [read_file]
+ only a capped portion was returned. Don't try to read the whole file into context; page with offset/limit, or search it with grep for the specific thing you need.
+### 232988282 [read_file]
+uOnly for images and scanned PDFs: what you want to know about it, e.g. 'Is there an error message? Quote it.'
+### 232989320 [read_file]
+uRead a file, returning content from a specific line range. Reading is capped by a byte limit for safety. Also opens images (screenshots, photos: PNG, JPEG, WebP, GIF), PDFs and Word files: an image comes back as a description of what it shows, so pass a `question` about what you need from it.
+### 232995658 [recon_inventory]
+uprograms = list programs. info = one program's details (scope, rules, notes, counts, active run). create_program / update_program = track a target and keep its info (domains, out_of_scope, rules, description, notes, platform, program_url, tags). ingest = record assets you found. diff = what is NEW or CHANGED since the previous recon run. list = a program's assets. monitor = schedule recon (off/daily/weekly; no AI, no tokens). run_now = start a recon run IN THE BACKGROUND (subdomains via crt.sh + Cert Spotter [+ subfinder], probe, JS hashes, endpoints from JS) 
+### 232996228 [recon_inventory]
+ returns at once with a run_id; keep hunting and check it with run_status. stop_run = stop a run. runs = recent run history.
+### 232996377 [recon_inventory]
+uLiteral['programs', 'info', 'create_program', 'update_program', 'ingest', 'diff', 'list', 'monitor', 'run_now', 'run_status', 'stop_run', 'runs']
+### 232997901 [recon_inventory]
+uTrack a program's attack surface over time: create_program (with scope, out-of-scope, rules, notes), ingest the subdomains / hosts / URLs / endpoints / JS you find (map_surface, probe_endpoints and js_hunt results are filed automatically), run_now starts background recon you can follow with run_status, and diff shows what is NEW since last time 
+### 232998252 [recon_inventory]
+ new assets are where first-to-find bugs are. Read `info` before hunting a program: it holds the scope and rules.
+### 233009357 [repeater]
+ ACCESS-CONTROL MATRIX: replay capture_ids (or urls) as every saved auth profile + anonymously and compare each answer with the owner's. Flags responses where another identity gets the owner's data (IDOR / BOLA / BFLA). Save profiles first with auth_profiles.
+### 233010287 [repeater]
+FuDefault: replays must target a host already seen in the capture log. Set True to override; the agent should explain why before doing so.
+### 233010520 [repeater]
+nuOptional scheme+host prefix (e.g. 'https://api.example.com') to combine with the path in raw_request when no Host header is present.
+### 233037930 [repeater]
+uBurp-style replay bench for iterating on ONE specific HTTP request. Use it when you have a single captured or imported request and want to tweak a parameter/header/body and re-send it to test one idea (IDOR, an auth-bypass on that endpoint, a param injection), then compare responses. It is NOT a general HTTP client: for broad fetching or scripted/parameterized testing use bash (curl/httpx) or a custom script. Replays are scoped to hosts already seen in the capture log unless explicitly overridden 
+### 233041077 [search_replace]
+uNo valid SEARCH/REPLACE blocks found in content.
+Expected format:
+<<<<<<< SEARCH
+[exact content to find]
+=======
+[new content to replace with]
+>>>>>>> REPLACE
+### 233041268 [search_replace]
+u has an empty SEARCH section. Provide the exact text to find. To create a new file, use the write_file tool instead.
+### 233042301 [search_replace]
+u
+Debugging tips:
+1. Check for exact whitespace/indentation match
+2. Verify line endings match the file exactly (\r\n vs \n)
+3. Ensure the search text hasn't been modified by previous blocks or user edits
+4. Check for typos or case sensitivity issues
+### 233042593 [search_replace]
+u times in the file. Only the first occurrence will be replaced. Consider making your search pattern more specific to avoid unintended changes.
+### 233045699 [search_replace]
+uReplace sections of files using SEARCH/REPLACE blocks. Supports fuzzy matching and detailed error reporting. Format: <<<<<<< SEARCH\n[text]\n=======\n[replacement]\n>>>>>>> REPLACE
+### 233052815 [shell]
+uMaximum bytes captured from stdout and stderr. Larger than bash's default so multi-step pentest output isn't truncated.
+### 233053256 [shell]
+uOverride the dispatcher's backend choice. 'auto' (default) picks the right backend based on the command shape. Use an explicit hint only when the auto-routing picks wrong for your use case.
+### 233053884 [shell]
+uRun a shell command with automatic backend selection (Git Bash / WSL bash / PowerShell / native bash / cmd.exe). Picks the right backend per command 
+### 233054075 [shell]
+) route to WSL on Windows, PowerShell cmdlets to pwsh, etc. Returns structured error info + routing_reason so failures are diagnosable. Use action='detect' first if you want to see what's available.
+### 233058182 [skill]
+uLoad the full instructions for one of your available skills. When a task matches a skill in the skills catalog, call this with that skill's name to read its step-by-step SKILL.md. Only enabled skills can be loaded. No permission required.
+### 233066199 [soc]
+upowershell -Command "Get-Service | Where-Object {$_.Status -eq 'Running'} | Select-Object -First 50 Name, DisplayName | Format-Table -AutoSize"
+### 233066765 [soc]
+upowershell -Command "Get-WinEvent -ListLog * -ErrorAction SilentlyContinue | Where-Object {$_.RecordCount -gt 0} | Select-Object -First 20 LogName, RecordCount | Format-Table -AutoSize"
+### 233069741 [soc]
+ucurl -s --max-time 1 -H 'Metadata-Flavor: Google' http://metadata.google.internal/computeMetadata/v1/instance/zone 2>/dev/null
+### 233069887 [soc]
+ucurl -s --max-time 1 -H 'Metadata: true' 'http://169.254.169.254/metadata/instance?api-version=2021-02-01' 2>/dev/null
+### 233070316 [soc]
+upowershell -Command "Get-Process | Where-Object {$_.Path} | Select-Object -Unique Path | ForEach-Object {$_.Path}"
+### 233077559 [soc]
+u} | Select-Object RecordId, TimeCreated, LevelDisplayName, Message | ForEach-Object { \"$($_.RecordId)|$($_.TimeCreated)|$($_.LevelDisplayName)|$($_.Message)\" }"
+### 233094950 [soc]
+us automatically.
+Call 'status' or 'dashboard' at any time to see queued poll results.
+Call 'scan_now' to force an immediate poll.
+### 233102452 [soc]
+uSOC action. LIFECYCLE: start, stop, pause, resume. STATUS: status, dashboard. MANUAL: discover, baseline, scan_now. CONFIG: set_interval, set_threat_level, add_log, add_service, remove_log. RESPONSE: block_ip, unblock_ip, kill_process, investigate_ip. INCIDENTS: list_incidents, resolve_incident, export_report. LOGS: read_log, search_logs.
+### 233104305 [soc]
+uAutonomous Security Operations Center (SOC). AI-driven monitoring, threat detection, triage, and response. Self-polling, adaptive, zero-config. Use action='start' to begin.
+### 233123064 [submit_plan]
+uThe plan in Markdown: the goal, the approach, the files or areas it touches, risks, and how it will be verified.
+### 233123449 [submit_plan]
+uPlan mode only: when your read-only research is done, submit the plan for the user's approval. On approval you leave Plan mode, the steps become your task list, and you carry them out. If the user rejects it, revise the plan using their feedback and submit again.
+### 233127695 [todo]
+u'session' (default): this chat's working plan. 'project': the project backlog shared by every chat in this folder.
+### 233128085 [todo]
+uManage todos. action='read' to view, action='write' with the COMPLETE list to update. scope='session' (default) is this chat's plan, saved with the chat. scope='project' is the project backlog shared across chats (open items are shown at the start of every new chat).
+### 233134369 [url_scraper]
+u URLs per session). This limit prevents excessive scraping. Use the results from previous scrapes, or raise `[tools.url_scraper] max_per_session` in ~/.xhack/config.toml.
+### 233137219 [url_scraper]
+u chars. Do NOT re-fetch it whole (that would consume your context). To find something specific, SEARCH it instead 
+### 233137337 [url_scraper]
+ e.g. `curl -s <url> | grep -n -i 'pattern'`, fetch a byte range with `curl -r 0-100000 <url>`, or save it (`curl -s <url> -o f.js`) then grep the file.
+### 233137960 [url_scraper]
+uTarget served an anti-bot / challenge page (e.g. Cloudflare); content may be incomplete. Challenges are not bypassed.
+### 233140647 [bug_hunt]
+u() => ({
+                    width: document.documentElement.scrollWidth,
+                    height: document.documentElement.scrollHeight
+                })
+### 233141253 [bug_hunt]
+u() => {
+            const elements = [];
+            const allElements = document.querySelectorAll('*');
+
+            allElements.forEach((el) => {
+                const tagName = el.tagName.toLowerCase();
+                if (tagName === 'script' || tagName === 'style' || tagName === 'noscript') {
+                    return;
+                }
+
+                const rect = el.getBoundingClientRect();
+                const style = window.getComputedStyle(el);
+
+                if (style.display === 'none' || style.visibility === 'hidden' ||
+                    rect.width === 0 || rect.height === 0) {
+                    return;
+                }
+
+                let textContent = '';
+                Array.from(el.childNodes).forEach(node => {
+                    if (node.nodeType === Node.TEXT_NODE) {
+                        textContent += node.textContent;
+                    }
+                });
+                textContent = textContent.trim().substring(0, 200);
+
+                const classes = Array.from(el.classList);
+
+                const attributes = {};
+                const attrNames = ['href', 'src', 'alt', 'title', 'type', 'placeholder',
+                                  'aria-label', 'role', 'name', 'data-testid'];
+
+                attrNames.forEach(attr => {
+                    if (el.hasAttribute(attr)) {
+                        let attrValue = el.getAttribute(attr);
+                        if (attrValue && (
+                            attrValue.trim().toLowerCase().startsWith('javascript:') ||
+                            attrValue.trim().toLowerCase().startsWith('data:text/html')
+                        )) {
+                            return;
+                        }
+                        if ((attr === 'src' || attr === 'href') && attrValue) {
+                            try {
+                                attrValue = new URL(attrValue, window.location.href).href;
+                            } catch (e) {}
+                        }
+                        attributes[attr] = attrValue;
+                    }
+                });
+
+                const computedStyles = {
+                    'font-family': style.fontFamily,
+                    'font-size': style.fontSize,
+                    'font-weight': style.fontWeight,
+                    'display': style.display,
+                    'position': style.position,
+                    'border-radius': style.borderRadius,
+                    'padding': style.padding,
+                    'margin': style.margin
+                };
+
+                const rgbaToHex = (rgba) => {
+                    if (!rgba || rgba === 'transparent') return null;
+                    const match = rgba.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+                    if (!match) return rgba;
+                    const r = parseInt(match[1]).toString(16).padStart(2, '0');
+                    const g = parseInt(match[2]).toString(16).padStart(2, '0');
+                    const b = parseInt(match[3]).toString(16).padStart(2, '0');
+                    return `#${r}${g}${b}`;
+                };
+
+                const colors = {
+                    background: rgbaToHex(style.backgroundColor),
+                    text: rgbaToHex(style.color),
+                    border: rgbaToHex(style.borderColor)
+                };
+
+                const isImage = tagName === 'img';
+                let imageUrl = null;
+                if (isImage && attributes.src) {
+                    imageUrl = attributes.src;
+                }
+
+                elements.push({
+                    tag_name: tagName,
+                    element_id: el.id || null,
+                    classes: classes,
+                    text_content: textContent || null,
+                    location: {
+                        x: Math.round(rect.left + window.scrollX),
+                        y: Math.round(rect.top + window.scrollY),
+                        width: Math.round(rect.width),
+                        height: Math.round(rect.height)
+                    },
+                    colors: colors,
+                    styles: computedStyles,
+                    attributes: attributes,
+                    is_visible: rect.width > 0 && rect.height > 0 && parseFloat(style.opacity) > 0,
+                    children_count: el.children.length,
+                    is_image: isImage,
+                    image_url: imageUrl
+                });
+            });
+
+            return elements;
+        }
+### 233145822 [bug_hunt]
+u() => {
+            const fontSet = new Set();
+            const allElements = document.querySelectorAll('*');
+
+            allElements.forEach((el) => {
+                const style = window.getComputedStyle(el);
+                if (style.fontFamily) {
+                    const fonts = style.fontFamily.split(',').map(f =>
+                        f.trim().replace(/['"]/g, '')
+                    );
+                    fonts.forEach(font => fontSet.add(font));
+                }
+            });
+
+            return Array.from(fontSet);
+        }
+### 233149824 [url_scraper]
+uMozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36
+### 233149937 [url_scraper]
+uMozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36
+### 233150050 [url_scraper]
+uMozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36
+### 233154795 [url_scraper]
+uURL to fetch. Scheme optional (https:// is assumed). Works for web pages, JSON APIs, plain-text/XML, and PDFs.
+### 233155011 [url_scraper]
+uJavaScript rendering for HTML pages: 'auto' renders with a headless browser only when the plain fetch looks JS-gated/blocked/empty; 'always' forces a browser render; 'never' does a plain HTTP fetch. Ignored for non-HTML content and in 'visual' mode.
+### 233156321 [url_scraper]
+ a single large JS bundle or minified page could then consume the whole context. A big resource is now capped with an actionable warning telling the agent to SEARCH it (curl+grep / byte-range) instead of re-ingesting the whole thing. Raise via [tools.url_scraper] max_content_length.
+### 233156880 [url_scraper]
+uFetch a URL and return its content. Handles almost any site: web pages (cleaned text or raw HTML), JSON APIs, plain-text/XML/CSV, and PDFs (text extracted locally). Follows redirects, retries transient failures and CDN soft-blocks with a real browser header set, and falls back to a headless browser for JavaScript-heavy pages. Modes: 'format' (clean text, default), 'source' (raw), 'visual' (element/layout data). Returns the server's response even on HTTP errors (e.g. 403/404) so you can still read the page.

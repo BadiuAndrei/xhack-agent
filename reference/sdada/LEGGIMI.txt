@@ -1,0 +1,52 @@
+XHack AI Free - pacchetto per spostarlo su un altro PC Windows
+==============================================================
+
+CONTENUTO
+  XHackFree.exe              launcher + bridge locale (nessun Python richiesto)
+  profilo\config.toml        config XHack: provider xhack e xhack-ai-api -> bridge locale,
+                             modello DeepSeek Flash aggiunto
+  profilo\.env               XHACK_API_KEY (xhk_), XHAI_API_KEY (DeepSeek sk-...),
+                             DEEPSEEK_API_KEY (DeepSeek sk-...)
+  installa_su_nuovo_pc.cmd   installazione automatica sul nuovo PC
+
+PROCEDURA (sul NUOVO PC)
+  1. Copia questa cartella (o XHackFree-Portable.zip) sul nuovo PC e scompattala.
+  2. Doppio clic su installa_su_nuovo_pc.cmd
+     - se XHack AI non e' installato, lancia l'installer ufficiale xhack.io;
+     - copia XHackFree.exe in %USERPROFILE%\XHackFree;
+     - crea/aggiorna %USERPROFILE%\.xhack\config.toml e .env;
+     - crea i collegamenti "XHack AI" su Desktop e menu Start.
+  3. Avvia XHack AI dal collegamento "XHack AI".
+
+DENTRO L'APP
+  - Settings > AI API: la chiave xingchiapi (per GPT-6.3 Astra) e' salvata come
+    XHAI_API_KEY ed e' gia' "Key connected". Da qui puoi premere Disconnect,
+    incollare una nuova chiave sk-... e premere Connect: il bridge la usa subito
+    per il gateway xingchiapi. La chiave DeepSeek ufficiale resta in DEEPSEEK_API_KEY.
+    (Il tasto Test/Balance parla con XHack, non con xingchiapi/DeepSeek: ignorarlo.)
+  - Settings > Providers: mostra solo XHack Connected xhk_J...GTNU (la card e'
+    fissa nell'app desktop).
+  - Menu modelli:
+      XHack AI        -> XHack cloud trial, poi fallback DeepSeek Flash
+      DeepSeek Flash  -> diretto su DeepSeek deepseek-flash
+      GPT-6.3 Astra   -> gateway xingchiapi (api.xingchiapi.com/v1/responses,
+                         streaming, header Codex CLI); richiede saldo dedicato
+                         sul gruppo Astra, altrimenti il server risponde
+                         403 insufficient dedicated balance for this group
+      GPT-6.1 Sol (OmniAI) -> gateway sub.omniai.cc (Responses API, streaming,
+                         header Codex CLI), chiave OMNI_API_KEY; funziona ed e'
+                         il modello selezionato di default nel pacchetto
+      XHack AI API: xhack-ai / xhack-ai-pro -> anche questi passano dal bridge
+                      e rispondono con DeepSeek Flash (DeepSeek Pro non e' usato)
+
+REQUISITI
+  - Windows 10/11 x64, connessione internet.
+  - Se SmartScreen avvisa per XHackFree.exe: "Ulteriori informazioni" -> "Esegui comunque".
+
+SICUREZZA
+  profilo\.env contiene le tue chiavi API: non condividere lo zip con altri.
+
+NOTE
+  - Le 46 skill del dashboard web (app.xhack.io) restano sul tuo account XHack;
+    non sono file scaricabili e non vengono copiate da questo pacchetto.
+  - Il saldo DeepSeek e' quello del tuo account.

@@ -1,0 +1,612 @@
+active_model = "gpt-6.1-sol"
+ai_api_enabled = false
+ai_api_default_model = "xhack-ai (API)"
+ai_api_auto_fallback = true
+textual_theme = "terminal"
+gui_theme = "dark"
+gui_accent = "red"
+vim_keybindings = false
+disable_welcome_banner_animation = false
+displayed_workdir = ""
+auto_compact_threshold = 200000
+proactive_trim_pct = 0.95
+context_warnings = false
+restore_last_session = true
+auto_continue = true
+beta = false
+effort = "high"
+instructions = ""
+system_prompt_id = "cli"
+include_commit_signature = true
+include_model_info = true
+include_project_context = true
+include_prompt_detail = true
+enable_update_checks = true
+api_timeout = 720.0
+browser_engine = "auto"
+bug_hunt_headless_default = false
+memory_guard_enabled = true
+tool_paths = []
+mcp_servers = []
+enabled_tools = []
+disabled_tools = []
+skill_paths = []
+
+[[providers]]
+name = "xhack"
+api_base = "http://127.0.0.1:19387/api"
+api_key_env_var = "XHACK_API_KEY"
+api_style = "openai"
+backend = "generic"
+reasoning_field_name = "reasoning_content"
+supports_tools = true
+strict_openai = false
+
+[[providers]]
+name = "xhack-ai-api"
+api_base = "http://127.0.0.1:19387/ds"
+api_key_env_var = "XHAI_API_KEY"
+api_style = "openai"
+backend = "generic"
+reasoning_field_name = "reasoning_content"
+supports_tools = true
+strict_openai = true
+
+[[providers]]
+name = "llamacpp"
+api_base = "http://127.0.0.1:8080/v1"
+api_key_env_var = ""
+api_style = "openai"
+backend = "generic"
+reasoning_field_name = "reasoning_content"
+supports_tools = true
+strict_openai = false
+
+[[providers]]
+name = "ollama"
+api_base = "http://127.0.0.1:11434/v1"
+api_key_env_var = ""
+api_style = "openai"
+backend = "generic"
+reasoning_field_name = "reasoning_content"
+supports_tools = true
+strict_openai = false
+
+[[models]]
+name = "xhack-ai"
+provider = "xhack"
+alias = "xhack-ai"
+temperature = 0.0
+input_price = 0.0
+output_price = 0.0
+context_window = 1000000
+max_output_tokens = 0
+
+[[models]]
+name = "xhack-ai"
+provider = "xhack-ai-api"
+alias = "xhack-ai (API)"
+temperature = 0.0
+input_price = 0.9
+output_price = 2.0
+context_window = 1000000
+max_output_tokens = 0
+
+[[models]]
+name = "xhack-ai-pro"
+provider = "xhack-ai-api"
+alias = "xhack-ai-pro (API)"
+temperature = 0.0
+input_price = 1.5
+output_price = 5.0
+context_window = 1000000
+max_output_tokens = 0
+
+[[models]]
+name = "deepseek-flash"
+provider = "xhack"
+alias = "DeepSeek Flash"
+temperature = 0.0
+input_price = 0.0
+output_price = 0.0
+context_window = 1000000
+max_output_tokens = 0
+
+[[models]]
+name = "gpt-6.3-astra"
+provider = "xhack"
+alias = "GPT-6.3 Astra"
+temperature = 0.0
+input_price = 0.0
+output_price = 0.0
+context_window = 1050000
+max_output_tokens = 128000
+
+[[models]]
+name = "gpt-6.1-sol"
+provider = "xhack"
+alias = "GPT-6.1 Sol (OmniAI)"
+temperature = 0.0
+input_price = 0.0
+output_price = 0.0
+context_window = 1050000
+max_output_tokens = 128000
+
+[[models]]
+name = "devstral"
+provider = "llamacpp"
+alias = "local"
+temperature = 0.2
+input_price = 0.0
+output_price = 0.0
+context_window = 200000
+max_output_tokens = 0
+
+[project_context]
+max_chars = 40000
+default_commit_count = 5
+max_doc_bytes = 32768
+truncation_buffer = 1000
+max_depth = 3
+max_files = 1000
+max_dirs_per_level = 20
+timeout_seconds = 2.0
+
+[session_logging]
+save_dir = "C:\\Users\\adria\\.xhack\\logs\\session"
+session_prefix = "session"
+enabled = true
+
+[crash_reporter]
+enabled = true
+
+[tools.ask_operator]
+permission = "always"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 180
+
+[tools.auth_profiles]
+permission = "always"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+
+[tools.bash]
+permission = "ask"
+allowlist = [
+    "whoami",
+    "git diff",
+    "type",
+    "ver",
+    "more",
+    "git log",
+    "where",
+    "findstr",
+    "echo",
+    "find",
+    "git status",
+    "tree",
+    "dir",
+]
+denylist = [
+    "wget|bash",
+    "wget | bash",
+    "sh -i >&",
+    "bcdedit",
+    "rm -rf ~",
+    "cmd /k",
+    "rm -rf /",
+    "curl | sh",
+    "curl | bash",
+    "iwr ",
+    "curl|sh",
+    "pwsh -NoExit",
+    "pdb",
+    "powershell -NoExit",
+    "ncat -e",
+    "nc -e",
+    "format ",
+    "cipher /w",
+    "gdb",
+    "curl|bash",
+    "iwr -",
+    "wget | sh",
+    "notepad",
+    "iex(",
+    "passwd",
+    "bash -i >&",
+    "rm -rf $HOME",
+    "wget|sh",
+    "vssadmin delete",
+    "wbadmin delete",
+    "diskpart",
+    ":(){ :|:& };:",
+]
+confine_to_workdir = false
+execution_timeout = 120
+max_output_bytes = 16000
+denylist_standalone = [
+    "pwsh",
+    "cmd",
+    "python3",
+    "powershell",
+    "ipython",
+    "notepad",
+    "python",
+]
+
+[tools.collaborator]
+permission = "always"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+
+[tools.grep]
+permission = "always"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+max_output_bytes = 64000
+default_max_matches = 100
+default_timeout = 60
+exclude_patterns = [
+    ".idea/",
+    "*.pyo",
+    "dist/",
+    ".git/",
+    ".pytest_cache/",
+    "node_modules/",
+    "env/",
+    ".nox/",
+    "*.pyd",
+    "htmlcov/",
+    "build/",
+    ".tox/",
+    "venv/",
+    "Thumbs.db",
+    ".vscode/",
+    ".env/",
+    "*.egg-info",
+    "*.pyc",
+    "__pycache__/",
+    ".venv/",
+    ".DS_Store",
+    ".coverage/",
+    ".mypy_cache/",
+]
+codeignore_file = ".xhackignore"
+
+[tools.hunt_map]
+permission = "always"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+
+[tools.log_vulnerability]
+permission = "always"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+
+[tools.memory]
+permission = "always"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+max_bytes = 200000
+
+[tools.read_file]
+permission = "always"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+max_read_bytes = 64000
+max_state_history = 10
+
+[tools.recon_inventory]
+permission = "always"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+
+[tools.search_replace]
+permission = "ask"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+max_content_size = 100000
+create_backup = false
+fuzzy_threshold = 0.9
+
+[tools.skill]
+permission = "always"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+max_chars = 20000
+
+[tools.todo]
+permission = "always"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+max_todos = 100
+
+[tools.workflow]
+permission = "always"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+
+[tools.write_file]
+permission = "ask"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+max_write_bytes = 64000
+create_parent_dirs = true
+
+[tools.url_scraper]
+permission = "ask"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+request_timeout = 60
+visual_timeout = 120
+max_content_length = 150000
+max_per_session = 50
+max_attempts = 3
+render_timeout = 45
+
+[tools.internet_search]
+permission = "ask"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+safesearch = "moderate"
+max_results = 100
+max_per_session = 25
+
+[tools.powershell]
+permission = "ask"
+allowlist = [
+    "Get-NetIPAddress",
+    "Select-String",
+    "pwd",
+    "Test-Path",
+    "Write-Output",
+    "Format-Table",
+    "wget",
+    "Get-Location",
+    "Where-Object",
+    "whoami",
+    "tracert",
+    "Test-Connection",
+    "cat",
+    "type",
+    "nslookup",
+    "Resolve-DnsName",
+    "Get-Date",
+    "cd",
+    "Get-Content",
+    "ipconfig",
+    "dir",
+    "ls",
+    "Get-Host",
+    "Write-Host",
+    "Get-ComputerInfo",
+    "Get-Item",
+    "Out-String",
+    "systeminfo",
+    "curl",
+    "ping",
+    "tasklist",
+    "Sort-Object",
+    "Get-Process",
+    "hostname",
+    "echo",
+    "Get-ChildItem",
+    "Get-Service",
+    "Get-NetTCPConnection",
+    "netstat",
+]
+denylist = [
+    "Register-ScheduledTask",
+    "Register-ScheduledJob",
+    "bcdedit",
+    "Invoke-Expression (",
+    "reg add HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+    "net localgroup administrators",
+    "[Reflection.Assembly]::Load",
+    "Add-LocalGroupMember -Group \"Administrators\"",
+    "Invoke-WebRequest ",
+    "iwr ",
+    "Set-ItemProperty HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+    "Format-Volume",
+    "Set-ItemProperty HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+    "Add-Type -TypeDefinition",
+    "Get-Credential",
+    "Initialize-Disk",
+    "Remove-Item -Recurse -Force /",
+    "wmic shadowcopy delete",
+    "Remove-Item -Recurse -Force $env:SystemRoot",
+    "Disable-WindowsOptionalFeature",
+    "Remove-Item -Recurse -Force $env:USERPROFILE",
+    "Stop-Computer -Force",
+    "Remove-Item -Recurse -Force C:\\",
+    "schtasks /create",
+    "Invoke-Expression(",
+    "net user ",
+    "Restart-Computer -Force",
+    "Set-MpPreference -DisableBehaviorMonitoring",
+    "Add-LocalGroupMember -Group Administrators",
+    "Set-MpPreference -DisableRealtimeMonitoring",
+    "Remove-Item -Recurse -Force $env:WINDIR",
+    "New-LocalUser",
+    "iex (",
+    "Set-ExecutionPolicy Bypass -Scope LocalMachine",
+    "Set-ExecutionPolicy Unrestricted",
+    "bootcfg",
+    "wbadmin delete catalog",
+    "iex(",
+    "Clear-Disk",
+    "Add-MpPreference -ExclusionPath",
+    "DownloadString",
+    "vssadmin delete",
+    "Invoke-RestMethod ",
+    "reg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+]
+confine_to_workdir = false
+execution_timeout = 120
+max_output_bytes = 16000
+default_timeout = 30
+execution_policy = "Bypass"
+
+[tools.bug_hunt]
+permission = "ask"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+
+[tools.cohunter]
+permission = "always"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+
+[tools.js_hunt]
+permission = "always"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+max_read_bytes = 64000
+max_findings_in_digest = 10
+snippet_lines = 3
+max_files_per_scan = 30
+auto_scan = false
+
+[tools.repeater]
+permission = "ask"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+response_body_cap_bytes = 256000
+request_body_cap_bytes = 64000
+replay_timeout_seconds = 30.0
+
+[tools.soc]
+permission = "ask"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+
+[tools.cloud]
+permission = "always"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+
+[tools.mcp]
+permission = "ask"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+op_timeout_seconds = 60.0
+max_output_bytes = 256000
+
+[tools.background_task]
+permission = "ask"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+
+[tools.launch_agent]
+permission = "ask"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+
+[tools.apk_analyze]
+permission = "ask"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+max_concurrent_steps = 1
+
+[tools.ipa_analyze]
+permission = "ask"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+
+[tools.adb_control]
+permission = "ask"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+
+[tools.frida_run]
+permission = "ask"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+
+[tools.mobile_setup]
+permission = "ask"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+
+[tools.shell]
+permission = "ask"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+max_output_bytes = 32000
+default_timeout = 120
+
+[tools.install_tool]
+permission = "ask"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
+default_timeout = 600
+
+[tools.submit_plan]
+permission = "ask"
+allowlist = []
+denylist = []
+confine_to_workdir = false
+execution_timeout = 120
